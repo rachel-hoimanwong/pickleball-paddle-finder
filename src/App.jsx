@@ -47,117 +47,189 @@ const THEMES = {
 const SHAPE_LABELS = {
   Elongated: '加長型 (Elongated)',
   Hybrid: '混合型 (Hybrid)',
+  Standard: '標準型 (Standard)',
   Widebody: '寬版型 (Widebody)',
 };
 
 // ============================================================================
-// 2. 17 大全球品牌 × 72 款球拍資料庫（24 加長型 + 24 混合型 + 24 寬版型 = 1:1:1 平衡）
+// 2. 31 大全球及香港熱賣品牌 × 160 款球拍資料庫（40 加長 + 40 混合 + 40 標準 + 40 寬版）
 // ============================================================================
 const PADDLES = [
-  // 1. JOOLA (6)
+  // ==========================================================================
+  // A. 加長型 Elongated (40 支)
+  // ==========================================================================
   { id: 'joola-perseus-pro-v-16', brand: 'JOOLA', model: 'Perseus Pro V 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 2450, power: 9.4, control: 8.6, spin: 9.5, forgiveness: 8.0, speed: 8.1, feel: 'balanced', styleLook: 'vibrant', armFriendly: false, tag: '底線重抽旗艦戰拍，彈性邊框兼顧穿透力與上旋' },
-  { id: 'joola-scorpeus-pro-v-14', brand: 'JOOLA', model: 'Scorpeus Pro V 14mm', shape: 'Widebody', coreMm: 14, weightG: 221, handleIn: '5.25"', priceHkd: 2380, power: 8.9, control: 8.3, spin: 9.1, forgiveness: 9.2, speed: 9.5, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '221g 輕快寬版配 14mm 快彈芯，網前快擋手速頂尖' },
-  { id: 'joola-scorpeus-pro-v-16', brand: 'JOOLA', model: 'Scorpeus Pro V 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 2380, power: 8.5, control: 9.1, spin: 9.2, forgiveness: 9.5, speed: 9.2, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '16mm 控球版寬版旗艦，超大好打甜區兼顧網前卸力擋殺' },
-  { id: 'joola-kosmos-pro-v-16', brand: 'JOOLA', model: 'Kosmos Pro V 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 2380, power: 8.9, control: 8.8, spin: 9.3, forgiveness: 8.6, speed: 8.5, feel: 'balanced', styleLook: 'vibrant', armFriendly: false, tag: '破風弧形拍頭混合型旗艦，兼顧重抽火力與寬容甜區' },
   { id: 'joola-agassi-pro-v-14', brand: 'JOOLA', model: 'Agassi Pro V 14mm', shape: 'Elongated', coreMm: 14, weightG: 224, handleIn: '5.5"', priceHkd: 2380, power: 9.2, control: 8.1, spin: 9.3, forgiveness: 8.2, speed: 8.6, feel: 'pop', styleLook: 'stealth', armFriendly: false, tag: '延伸拍頭擴大中上部甜區，14mm 快彈抽擊極具壓迫感' },
-  { id: 'joola-hyperion-c2-16', brand: 'JOOLA', model: 'Hyperion C2 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1880, power: 8.7, control: 8.9, spin: 9.2, forgiveness: 8.8, speed: 8.4, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '經典破風弧頂 16mm 全能戰拍，全碳纖包邊穩定控球' },
-
-  // 2. Franklin (4)
-  { id: 'franklin-c45-dynasty-16', brand: 'Franklin', model: 'C45 Dynasty 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.6"', priceHkd: 1850, power: 9.2, control: 8.6, spin: 9.3, forgiveness: 8.3, speed: 8.2, feel: 'balanced', styleLook: 'vibrant', armFriendly: false, tag: '45° 斜紋碳纖雙重構造 16mm 加長拍，重抽旋轉兼備' },
-  { id: 'franklin-c45-dynasty-14', brand: 'Franklin', model: 'C45 Dynasty 14mm', shape: 'Elongated', coreMm: 14, weightG: 224, handleIn: '5.6"', priceHkd: 1850, power: 9.4, control: 8.2, spin: 9.3, forgiveness: 8.0, speed: 8.6, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '14mm 快彈加長競技旗艦，底線抽殺出球速度與爆發力極強' },
-  { id: 'franklin-c45-alw-14', brand: 'Franklin', model: 'C45 ALW Aurelius 14mm', shape: 'Hybrid', coreMm: 14, weightG: 221, handleIn: '5.3"', priceHkd: 1920, power: 9.1, control: 8.2, spin: 9.2, forgiveness: 8.7, speed: 9.5, feel: 'pop', styleLook: 'pastel', armFriendly: false, tag: '221g 超快揮速配 14mm 快彈拍芯，網前連環快擋快狠準' },
-  { id: 'franklin-fs-tour-tempo-16', brand: 'Franklin', model: 'FS Tour Tempo 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.0"', priceHkd: 1220, power: 7.9, control: 9.2, spin: 8.8, forgiveness: 9.3, speed: 8.9, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '16mm 寬版競技系列，成塊拍面都好打穩定控球高性價比' },
-
-  // 3. Selkirk (7)
-  { id: 'selkirk-luxx-control-air-16', brand: 'Selkirk', model: 'LUXX Control Air Epic 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 2180, power: 7.8, control: 9.6, spin: 9.0, forgiveness: 9.4, speed: 9.1, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '頂級控球神拍，破風開孔配 16mm 厚芯，網前卸力精準' },
-  { id: 'selkirk-luxx-control-air-s2', brand: 'Selkirk', model: 'LUXX Control Air S2 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '4.5"', priceHkd: 2180, power: 7.7, control: 9.7, spin: 9.0, forgiveness: 9.7, speed: 9.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '極致大甜區寬版控球王，221g 輕巧零門檻減震護手' },
-  { id: 'selkirk-vanguard-control-epic', brand: 'Selkirk', model: 'Vanguard Control Epic 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 1780, power: 8.0, control: 9.5, spin: 9.1, forgiveness: 9.4, speed: 9.0, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '原碳纖拍面配 16mm 控球厚芯，網前搓波手感極致細膩' },
-  { id: 'selkirk-slk-halo-max-16', brand: 'Selkirk', model: 'SLK Halo Control Max 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '4.85"', priceHkd: 1180, power: 7.9, control: 9.3, spin: 8.9, forgiveness: 9.5, speed: 9.1, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '高性價比 16mm 寬版控球拍，成塊拍面都好打極適合雙打' },
-  { id: 'selkirk-power-air-hybrid', brand: 'Selkirk', model: 'Vanguard Power Air Hybrid 14mm', shape: 'Hybrid', coreMm: 14, weightG: 224, handleIn: '5.35"', priceHkd: 1980, power: 9.1, control: 8.1, spin: 9.3, forgiveness: 8.3, speed: 9.3, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '無框破風混合進攻拍，揮速極快兼容易拉出強烈上旋' },
+  { id: 'joola-magnus-3s-16', brand: 'JOOLA', model: 'Magnus 3S 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.25"', priceHkd: 2280, power: 9.3, control: 8.5, spin: 9.4, forgiveness: 8.2, speed: 8.3, feel: 'balanced', styleLook: 'vibrant', armFriendly: false, tag: '加長拍面配標準握把，進一步放大上端重擊區域' },
   { id: 'selkirk-power-air-invikta', brand: 'Selkirk', model: 'Vanguard Power Air Invikta 14mm', shape: 'Elongated', coreMm: 14, weightG: 227, handleIn: '5.25"', priceHkd: 1980, power: 9.3, control: 8.0, spin: 9.4, forgiveness: 8.0, speed: 8.8, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '無框破風加長重炮，底線暴力拉抽同上旋壓制力極強' },
   { id: 'selkirk-amped-pro-invikta', brand: 'Selkirk', model: 'Amped Pro Air Invikta 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.25"', priceHkd: 1650, power: 8.7, control: 9.0, spin: 9.0, forgiveness: 8.5, speed: 8.5, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '破風開孔加長控球拍，16mm 厚芯兼顧延伸覆蓋與護肘吸震' },
+  { id: 'selkirk-halo-power-xl', brand: 'Selkirk', model: 'SLK Halo Power XL 14mm', shape: 'Elongated', coreMm: 14, weightG: 224, handleIn: '5.75"', priceHkd: 1180, power: 9.0, control: 8.2, spin: 9.0, forgiveness: 8.1, speed: 8.5, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '5.75 吋超長柄高性價比加長進攻拍，雙手反手抽擊爽脆' },
+  { id: 'crbn-1x-16', brand: 'CRBN', model: 'CRBN 1X Power 16mm', shape: 'Elongated', coreMm: 16, weightG: 230, handleIn: '5.5"', priceHkd: 1750, power: 9.2, control: 8.4, spin: 9.3, forgiveness: 8.1, speed: 8.1, feel: 'balanced', styleLook: 'stealth', armFriendly: false, tag: '純黑極簡 230g 加長重炮，5.5 吋長柄底線抽殺力度十足' },
+  { id: 'crbn-trufoam-barrage-14', brand: 'CRBN', model: 'TruFoam Barrage 14mm', shape: 'Elongated', coreMm: 14, weightG: 224, handleIn: '5.5"', priceHkd: 1850, power: 9.1, control: 8.5, spin: 9.4, forgiveness: 8.3, speed: 8.7, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '100% 全泡棉核心兼顧 14mm 快彈球速、超長食波旋轉與耐用度' },
+  { id: 'franklin-c45-dynasty-16', brand: 'Franklin', model: 'C45 Dynasty 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.6"', priceHkd: 1850, power: 9.2, control: 8.6, spin: 9.3, forgiveness: 8.3, speed: 8.2, feel: 'balanced', styleLook: 'vibrant', armFriendly: false, tag: '45° 斜紋碳纖雙重構造 16mm 加長拍，重抽旋轉兼備' },
+  { id: 'franklin-c45-dynasty-14', brand: 'Franklin', model: 'C45 Dynasty 14mm', shape: 'Elongated', coreMm: 14, weightG: 224, handleIn: '5.6"', priceHkd: 1850, power: 9.4, control: 8.2, spin: 9.3, forgiveness: 8.0, speed: 8.6, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '14mm 快彈加長競技旗艦，底線抽殺出球速度與爆發力極強' },
+  { id: 'franklin-fs-tour-dynasty-16', brand: 'Franklin', model: 'FS Tour Dynasty 16mm', shape: 'Elongated', coreMm: 16, weightG: 229, handleIn: '5.6"', priceHkd: 1220, power: 8.9, control: 8.7, spin: 9.0, forgiveness: 8.3, speed: 8.1, feel: 'balanced', styleLook: 'pastel', armFriendly: true, tag: '高性價比 16mm 加長競技拍，紮實穩定底線對拉表現突出' },
+  { id: 'vatic-prism-v7-16', brand: 'Vatic Pro', model: 'Prism V7 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.3"', priceHkd: 780, power: 8.4, control: 9.0, spin: 9.0, forgiveness: 8.5, speed: 8.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '780 蚊內加長控攻神拍，兼顧底線延伸覆蓋與柔和吸震手感' },
+  { id: 'vatic-saga-v7-16', brand: 'Vatic Pro', model: 'Saga V7 16mm', shape: 'Elongated', coreMm: 16, weightG: 228, handleIn: '5.5"', priceHkd: 1120, power: 9.0, control: 8.8, spin: 9.1, forgiveness: 8.4, speed: 8.3, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '加長型 16mm 重抽戰拍，線性發力穩定且護手吸震' },
+  { id: '11six24-hurache-x-16', brand: '11SIX24', model: 'Hurache-X Control 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.75"', priceHkd: 880, power: 8.5, control: 9.0, spin: 9.0, forgiveness: 8.6, speed: 8.0, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '罕見 5.75 吋超長柄配 16mm 控球厚芯，網球底子高性價比首選' },
+  { id: '11six24-hurache-alpha1-16', brand: '11SIX24', model: 'Hurache-X Alpha1 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.75"', priceHkd: 1180, power: 9.1, control: 8.8, spin: 9.2, forgiveness: 8.5, speed: 8.2, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '全泡棉升級版超長柄加長戰拍，底線抽殺與雙手反手爆發力強' },
+  { id: 'bnb-filth-16', brand: 'Bread & Butter', model: 'Filth 16mm', shape: 'Elongated', coreMm: 16, weightG: 230, handleIn: '5.5"', priceHkd: 1320, power: 9.2, control: 8.2, spin: 9.0, forgiveness: 8.0, speed: 8.0, feel: 'balanced', styleLook: 'stealth', armFriendly: false, tag: '230g 街頭潮牌加長戰拍，紮實一體結構底線重抽威力十足' },
+  { id: 'bnb-shogun-16', brand: 'Bread & Butter', model: 'Shogun 16mm', shape: 'Elongated', coreMm: 16, weightG: 230, handleIn: '5.5"', priceHkd: 1450, power: 9.0, control: 8.7, spin: 9.3, forgiveness: 8.4, speed: 8.1, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '鈦絲碳纖編織加長戰拍，柔順食波手感與浮世繪潮牌美學' },
+  { id: 'proton-flamingo-15', brand: 'Proton', model: 'Series Three Project Flamingo 15mm', shape: 'Elongated', coreMm: 15, weightG: 227, handleIn: '5.5"', priceHkd: 2180, power: 9.1, control: 8.7, spin: 9.5, forgiveness: 8.3, speed: 8.5, feel: 'balanced', styleLook: 'pastel', armFriendly: true, tag: '航太級粗糙表面加長戰拍，超長咬球旋轉與高顏值粉紅美學兼備' },
+  { id: 'proton-series-one-15', brand: 'Proton', model: 'Series One Type A Elongated 15mm', shape: 'Elongated', coreMm: 15, weightG: 230, handleIn: '5.375"', priceHkd: 2150, power: 9.3, control: 8.5, spin: 9.6, forgiveness: 8.0, speed: 8.2, feel: 'pop', styleLook: 'stealth', armFriendly: false, tag: '230g 頂級粗糙度咬波重炮，底線暴力上旋抽擊令對手極難接殺' },
+  { id: 'proton-series-four-elongated-15', brand: 'Proton', model: 'Series Four Project Roadrunner 15mm', shape: 'Elongated', coreMm: 15, weightG: 227, handleIn: '5.5"', priceHkd: 2180, power: 9.4, control: 8.6, spin: 9.4, forgiveness: 8.2, speed: 8.4, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '雙層泡棉核心加長重炮旗艦，底線爆抽球速與高轉速壓迫力極強' },
+  { id: 'engage-pursuit-pro1-16', brand: 'Engage', model: 'Pursuit Pro1 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.75"', priceHkd: 2050, power: 9.0, control: 8.8, spin: 9.2, forgiveness: 8.2, speed: 8.4, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '5.75 吋超長握把配 16mm 專利吸震核心，美製競技旗艦' },
+  { id: 'engage-x2-elongated-16', brand: 'Engage', model: 'X2 Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.75"', priceHkd: 1950, power: 8.9, control: 9.0, spin: 9.2, forgiveness: 8.4, speed: 8.4, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '5.75 吋超長柄配 16mm 減震吸能核心，護手同時兼顧底線重抽' },
+  { id: 'luzz-tornado-14', brand: 'Luzz', model: 'Tornado 14mm', shape: 'Elongated', coreMm: 14, weightG: 224, handleIn: '5.5"', priceHkd: 980, power: 9.1, control: 8.2, spin: 9.0, forgiveness: 8.2, speed: 8.8, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '香港高人氣 14mm 加長進攻拍，爽脆彈力底線抽殺極具威脅' },
+  { id: 'rpm-friction-pro-elongated-16', brand: 'RPM', model: 'Friction Pro Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1480, power: 9.0, control: 8.7, spin: 9.4, forgiveness: 8.3, speed: 8.4, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '主打高轉速摩擦咬球碳纖拍面，加長拍身底線上旋抽擊極具壓制力' },
+  { id: 'everyday-ace-elongated-16', brand: 'Everyday', model: 'Ace Pro Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 226, handleIn: '5.5"', priceHkd: 1180, power: 8.8, control: 8.8, spin: 9.0, forgiveness: 8.4, speed: 8.4, feel: 'balanced', styleLook: 'pastel', armFriendly: true, tag: '簡約質感加長全能戰拍，5.5 吋長柄兼顧抽擊延伸與日常耐打' },
+  { id: 'social-club-pro-elongated-16', brand: 'Social', model: 'Club Pro Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 225, handleIn: '5.5"', priceHkd: 1150, power: 8.7, control: 8.7, spin: 9.0, forgiveness: 8.4, speed: 8.5, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '潮玩配色加長進攻拍，225g 適中揮重令單雙打底線抽擊更順手' },
+  { id: 'enhance-theorem-elongated-16', brand: 'Enhance', model: 'Theorem Pro Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1380, power: 9.0, control: 8.8, spin: 9.2, forgiveness: 8.4, speed: 8.4, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '結構強化一體加長戰拍，穩定抗扭兼備紮實底線重抽威力' },
+  { id: 'arronax-cyclone-t700-16', brand: 'Arronax', model: 'Cyclone T700 Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 226, handleIn: '5.5"', priceHkd: 760, power: 8.7, control: 8.6, spin: 8.9, forgiveness: 8.3, speed: 8.5, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '香港熱賣高性價比 T700 原碳纖加長拍，760 蚊內進攻超抵玩' },
+  { id: 'honolulu-j7k-pro-16', brand: 'Honolulu Sword & Shield', model: 'J7K Pro 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1580, power: 9.0, control: 8.8, spin: 9.3, forgiveness: 8.4, speed: 8.4, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '加長型 16mm 控攻戰拍，兼顧底線抽擊延伸感與細膩食波手感' },
+  { id: 'friday-fever-16', brand: 'Friday', model: 'Fever Pro Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 226, handleIn: '5.5"', priceHkd: 980, power: 8.9, control: 8.6, spin: 9.1, forgiveness: 8.4, speed: 8.5, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '高人氣潮牌加長進攻旗艦，不到千元即可享受一體熱壓抽擊爆發力' },
+  { id: 'spartus-ballista-v2-14', brand: 'Spartus', model: 'Ballista V2 Elongated 14mm', shape: 'Elongated', coreMm: 14, weightG: 221, handleIn: '5.5"', priceHkd: 1280, power: 9.1, control: 8.2, spin: 9.1, forgiveness: 8.1, speed: 9.1, feel: 'pop', styleLook: 'stealth', armFriendly: false, tag: '221g 超輕破風加長拍！兼顧長臂抽擊距離與網前閃電揮速' },
+  { id: 'pakle-apex-elongated-16', brand: 'Pakle Pickleball', model: 'Apex Carbon Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 226, handleIn: '5.5"', priceHkd: 1180, power: 8.8, control: 8.8, spin: 9.1, forgiveness: 8.4, speed: 8.5, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '亞洲人氣品牌 Pakle 加長主力拍，專為敏捷抽殺與雙手反手調校' },
+  { id: 'picklepoppers-dragon-strike-16', brand: 'PicklePoppers', model: 'Dragon Strike Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 226, handleIn: '5.5"', priceHkd: 1080, power: 8.8, control: 8.7, spin: 9.0, forgiveness: 8.4, speed: 8.5, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '香港本土品牌加長進攻戰拍，T700 碳纖拍面配 5.5 吋長柄抽擊凌厲' },
+  { id: 'mark-onex-16', brand: 'Mark Pickleball', model: 'Mark OneX Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1380, power: 9.0, control: 8.8, spin: 9.2, forgiveness: 8.4, speed: 8.4, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '克維拉混合碳纖加長旗艦，食波深且底線抽擊穿透力極強' },
+  { id: 'apes-pro-line-energy-16', brand: 'Pickleball Apes', model: 'Pro Line Energy 16mm', shape: 'Elongated', coreMm: 16, weightG: 228, handleIn: '5.75"', priceHkd: 1580, power: 9.1, control: 8.8, spin: 9.4, forgiveness: 8.3, speed: 8.2, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '芳綸（Aramid）編織加長重炮，5.75 吋超長柄雙手反手旋轉極強' },
+  { id: 'slyce-speed-elongated-16', brand: 'Slyce Sports', model: 'Slyce Precision Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1350, power: 8.9, control: 8.8, spin: 9.1, forgiveness: 8.3, speed: 8.5, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '低重心平衡調校加長拍，改善傳統長拍拍頭過重問題揮速更流暢' },
+  { id: 'triggergrip-reach-16', brand: 'Trigger Grip Pro', model: 'Trigger Pro Reach Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.6"', priceHkd: 1420, power: 8.9, control: 8.9, spin: 9.1, forgiveness: 8.4, speed: 8.4, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '人體工學防滑扳機握把配加長拍身，單雙手發力鎖定感極佳' },
+  { id: 'kitchenblockers-counter-16', brand: 'Kitchen Blockers', model: 'KB Counter-Attack Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 226, handleIn: '5.5"', priceHkd: 1280, power: 8.9, control: 8.8, spin: 9.2, forgiveness: 8.4, speed: 8.5, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '香港社群熱捧品牌加長戰拍，專攻底線第三球加速抽擊與高轉上旋' },
+  { id: 'paddletek-honeyfoam-tkox-16', brand: 'Paddletek', model: 'Honeyfoam TKO-X 16mm', shape: 'Elongated', coreMm: 16, weightG: 230, handleIn: '5.75"', priceHkd: 2050, power: 9.4, control: 8.5, spin: 9.3, forgiveness: 8.1, speed: 8.0, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '蜂巢泡棉 16mm 加長重炮，5.75 吋超長柄雙手反手爆發力驚人' },
+  { id: 'gearbox-pro-ultimate-16', brand: 'Gearbox', model: 'Pro Ultimate Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 2150, power: 8.8, control: 9.1, spin: 9.1, forgiveness: 8.4, speed: 8.4, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: 'SST 全碳管無蜂巢結構永不塌芯，16mm 柔順食波與精準重抽' },
 
-  // 4. Six Zero (6)
+  // ==========================================================================
+  // B. 混合型 Hybrid (40 支)
+  // ==========================================================================
+  { id: 'joola-kosmos-pro-v-16', brand: 'JOOLA', model: 'Kosmos Pro V 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 2380, power: 8.9, control: 8.8, spin: 9.3, forgiveness: 8.6, speed: 8.5, feel: 'balanced', styleLook: 'vibrant', armFriendly: false, tag: '破風弧形拍頭混合型旗艦，兼顧重抽火力與寬容甜區' },
+  { id: 'joola-hyperion-c2-16', brand: 'JOOLA', model: 'Hyperion C2 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1880, power: 8.7, control: 8.9, spin: 9.2, forgiveness: 8.8, speed: 8.4, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '經典破風弧頂 16mm 全能戰拍，全碳纖包邊穩定控球' },
+  { id: 'selkirk-power-air-hybrid', brand: 'Selkirk', model: 'Vanguard Power Air Hybrid 14mm', shape: 'Hybrid', coreMm: 14, weightG: 224, handleIn: '5.35"', priceHkd: 1980, power: 9.1, control: 8.1, spin: 9.3, forgiveness: 8.3, speed: 9.3, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '無框破風混合進攻拍，揮速極快兼容易拉出強烈上旋' },
+  { id: 'crbn-3x-16', brand: 'CRBN', model: 'CRBN 3X Power 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.25"', priceHkd: 1750, power: 9.0, control: 8.6, spin: 9.2, forgiveness: 8.6, speed: 8.4, feel: 'balanced', styleLook: 'stealth', armFriendly: false, tag: '一體熱壓混合進攻旗艦，16mm 厚芯兼顧重抽穿透力與寬容甜區' },
+  { id: 'crbn-trufoam-3-16', brand: 'CRBN', model: 'TruFoam Genesis 3 16mm', shape: 'Hybrid', coreMm: 16, weightG: 226, handleIn: '5.35"', priceHkd: 1850, power: 8.9, control: 9.0, spin: 9.4, forgiveness: 8.9, speed: 8.7, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '全泡棉混合型旗艦，食波深且永不塌芯，攻守旋轉極度均衡' },
   { id: 'sixzero-dbd-16', brand: 'Six Zero', model: 'Double Black Diamond (DBD) 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1480, power: 8.8, control: 9.0, spin: 9.3, forgiveness: 8.9, speed: 8.8, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '全球混合拍型標杆神拍，16mm 熱壓一體結構攻守旋轉極度均衡' },
   { id: 'sixzero-ruby-16', brand: 'Six Zero', model: 'Ruby 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1650, power: 8.9, control: 9.1, spin: 9.5, forgiveness: 9.0, speed: 8.7, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '100% 紅色克維拉（Kevlar）拍面混合旗艦，食波深且旋轉咬球頂級' },
   { id: 'sixzero-coral-hybrid-16', brand: 'Six Zero', model: 'Coral Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.5"', priceHkd: 1580, power: 8.7, control: 9.2, spin: 9.3, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '雙層複合拍面混合型控攻戰拍，224g 輕快揮速兼顧細膩控球' },
-  { id: 'sixzero-coral-widebody-16', brand: 'Six Zero', model: 'Coral Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.3"', priceHkd: 1580, power: 8.4, control: 9.4, spin: 9.2, forgiveness: 9.6, speed: 9.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '221g 輕巧寬版雙層複合控球拍，超大好打甜區極易上手' },
-  { id: 'sixzero-sapphire-16', brand: 'Six Zero', model: 'Sapphire 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.25"', priceHkd: 880, power: 7.9, control: 9.2, spin: 8.8, forgiveness: 9.5, speed: 9.2, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '高性價比 16mm 寬版神拍，880 蚊內超好控易上手' },
   { id: 'sixzero-black-opal-14', brand: 'Six Zero', model: 'Black Opal 14mm', shape: 'Hybrid', coreMm: 14, weightG: 227, handleIn: '5.5"', priceHkd: 1780, power: 9.5, control: 8.1, spin: 9.4, forgiveness: 8.1, speed: 8.7, feel: 'pop', styleLook: 'stealth', armFriendly: false, tag: '14mm 航太泡棉混合重炮拍，底線抽殺球速與旋轉爆發力極強' },
+  { id: 'sixzero-infinity-dbd-16', brand: 'Six Zero', model: 'Infinity Edgeless DBD 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.5"', priceHkd: 1620, power: 8.6, control: 9.0, spin: 9.2, forgiveness: 8.7, speed: 9.2, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '無框破風版 DBD 混合戰拍，224g 網前快擋揮速更敏捷' },
+  { id: 'franklin-c45-alw-14', brand: 'Franklin', model: 'C45 ALW Aurelius 14mm', shape: 'Hybrid', coreMm: 14, weightG: 221, handleIn: '5.3"', priceHkd: 1920, power: 9.1, control: 8.2, spin: 9.2, forgiveness: 8.7, speed: 9.5, feel: 'pop', styleLook: 'pastel', armFriendly: false, tag: '221g 超快揮速配 14mm 快彈拍芯，網前連環快擋快狠準' },
+  { id: 'franklin-fs-tour-feather-14', brand: 'Franklin', model: 'FS Tour Featherweight 14mm', shape: 'Hybrid', coreMm: 14, weightG: 218, handleIn: '5.3"', priceHkd: 1220, power: 8.5, control: 8.6, spin: 8.9, forgiveness: 8.8, speed: 9.5, feel: 'pop', styleLook: 'pastel', armFriendly: true, tag: '218g 超輕量破風混合拍，手細或追求極速網前反應首選' },
+  { id: 'vatic-vsol-tour-16', brand: 'Vatic Pro', model: 'V-SOL Tour 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1150, power: 8.9, control: 8.9, spin: 9.2, forgiveness: 9.0, speed: 8.9, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '競技級全泡棉 16mm 混合拍，兼顧線性抽擊、吸震控球與長柄' },
+  { id: 'vatic-prism-flash-16', brand: 'Vatic Pro', model: 'Prism Flash 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.3"', priceHkd: 780, power: 8.0, control: 9.2, spin: 9.0, forgiveness: 9.2, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '全球公認入門進階混合神王，780 蚊內攻守兼備高容錯首選' },
+  { id: 'vatic-oni-flash-16', brand: 'Vatic Pro', model: 'Oni Flash 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.3"', priceHkd: 1180, power: 8.9, control: 8.7, spin: 9.1, forgiveness: 8.9, speed: 8.9, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '雙層泡棉浮動核心 16mm 混合進攻拍，兼顧炸裂彈力與護手' },
+  { id: 'vatic-saga-flash-16', brand: 'Vatic Pro', model: 'Saga Flash 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.3"', priceHkd: 1120, power: 8.7, control: 9.0, spin: 9.1, forgiveness: 9.1, speed: 8.9, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '柔和可控版進攻混合拍，既有充裕底線彈力又保留細膩放短手感' },
+  { id: '11six24-monarch-16', brand: '11SIX24', model: 'Monarch All Court 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1080, power: 8.8, control: 8.8, spin: 9.0, forgiveness: 9.1, speed: 8.9, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '混合型 16mm 全能進攻拍，5.5 吋長柄配寬容甜區與充裕彈力' },
+  { id: '11six24-vapor-allcourt-16', brand: '11SIX24', model: 'Vapor All Court 16mm', shape: 'Hybrid', coreMm: 16, weightG: 226, handleIn: '5.5"', priceHkd: 1180, power: 9.0, control: 8.9, spin: 9.2, forgiveness: 9.0, speed: 8.9, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '升級版混合拍王，兼顧加長拍進攻火力同寬版拍容錯率' },
+  { id: 'bnb-loco-2-16', brand: 'Bread & Butter', model: 'Loco 2 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.3"', priceHkd: 1350, power: 8.9, control: 8.8, spin: 9.1, forgiveness: 9.0, speed: 8.9, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '高人氣 16mm 雙密度泡棉混合進攻神拍，兼顧穿透力與潮牌外型' },
+  { id: 'proton-series-two-hybrid-15', brand: 'Proton', model: 'Series Two Hybrid 15mm', shape: 'Hybrid', coreMm: 15, weightG: 225, handleIn: '5.5"', priceHkd: 2150, power: 8.9, control: 9.0, spin: 9.5, forgiveness: 8.9, speed: 8.8, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '航太超粗糙表面混合旗艦，咬球旋轉頂級同時兼顧網前靈活度' },
+  { id: 'engage-pursuit-pro1-hybrid-16', brand: 'Engage', model: 'Pursuit Pro1 Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 226, handleIn: '5.5"', priceHkd: 1980, power: 8.8, control: 9.0, spin: 9.2, forgiveness: 8.9, speed: 8.8, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '美製混合型吸震旗艦，護肘減震表現優秀兼備充裕反擊彈力' },
+  { id: 'luzz-glider-16', brand: 'Luzz', model: 'Glider 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.5"', priceHkd: 1280, power: 8.2, control: 9.5, spin: 9.1, forgiveness: 9.4, speed: 9.1, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '16mm 柔順控球混合拍，網前搓軟波同卸力擋殺極度精準護手' },
+  { id: 'luzz-pro-cannon-16', brand: 'Luzz', model: 'Pro Cannon 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 790, power: 9.0, control: 8.6, spin: 9.0, forgiveness: 8.8, speed: 8.8, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '香港高人氣 16mm 混合重炮拍，5.5 吋長柄配紮實彈力超抵玩' },
+  { id: 'rpm-friction-pro-hybrid-16', brand: 'RPM', model: 'Friction Pro Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 225, handleIn: '5.5"', priceHkd: 1480, power: 8.8, control: 9.0, spin: 9.4, forgiveness: 8.9, speed: 8.9, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '破風混合輪廓配高摩擦咬球拍面，拉上旋吊球與網前變線俱佳' },
+  { id: 'everyday-allcourt-hybrid-16', brand: 'Everyday', model: 'All-Court Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.4"', priceHkd: 1120, power: 8.5, control: 9.0, spin: 8.9, forgiveness: 9.0, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '清雅文青設計全能混合拍，224g 輕快好控日常打局最易適應' },
+  { id: 'social-rally-hybrid-16', brand: 'Social', model: 'Rally Pro Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.4"', priceHkd: 1150, power: 8.6, control: 8.9, spin: 9.0, forgiveness: 9.0, speed: 8.9, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '亮眼雙色設計混合全能拍，兼顧高顏值與攻守均衡實戰手感' },
+  { id: 'enhance-duo-hybrid-16', brand: 'Enhance', model: 'Duo Carbon Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 225, handleIn: '5.5"', priceHkd: 1320, power: 8.8, control: 8.9, spin: 9.1, forgiveness: 8.9, speed: 8.8, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '雙層複合碳纖混合戰拍，發力線性穩定且網前過渡手感細膩' },
+  { id: 'arronax-ace-aero-hybrid-16', brand: 'Arronax', model: 'Ace Aero Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.4"', priceHkd: 780, power: 8.5, control: 8.9, spin: 8.9, forgiveness: 9.0, speed: 9.0, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '香港波友高性價比混合拍，破風拍頭揮速流暢780蚊內極抵玩' },
+  { id: 'honolulu-j2cr-16', brand: 'Honolulu Sword & Shield', model: 'J2CR 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.5"', priceHkd: 1550, power: 8.6, control: 9.3, spin: 9.4, forgiveness: 9.2, speed: 9.1, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '混合拍型全能王者，224g 輕快揮速配全泡棉 16mm 核心全能頂班' },
+  { id: 'honolulu-j2ti-hybrid-16', brand: 'Honolulu Sword & Shield', model: 'J2Ti+ Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 225, handleIn: '5.5"', priceHkd: 1520, power: 8.7, control: 9.2, spin: 9.3, forgiveness: 9.2, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '鈦絲碳纖混合拍，食波柔和、容錯極高同時保留充裕進攻彈力' },
+  { id: 'friday-challenger-16', brand: 'Friday', model: 'Challenger Carbon Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 225, handleIn: '5.4"', priceHkd: 850, power: 8.6, control: 8.8, spin: 9.0, forgiveness: 8.9, speed: 8.9, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '高顏值原碳纖熱壓混合拍，850 蚊內享受全能攻守平衡表現' },
+  { id: 'spartus-olympus-16', brand: 'Spartus', model: 'Olympus Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 226, handleIn: '5.5"', priceHkd: 1380, power: 9.0, control: 8.8, spin: 9.2, forgiveness: 8.8, speed: 8.8, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '浮動泡棉核心混合猛獸，既有紮實進攻彈力又保持穩定甜區' },
+  { id: 'pakle-aero-hybrid-16', brand: 'Pakle Pickleball', model: 'Aero Tour Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.4"', priceHkd: 1120, power: 8.6, control: 9.0, spin: 9.0, forgiveness: 9.0, speed: 9.0, feel: 'balanced', styleLook: 'pastel', armFriendly: true, tag: 'Pakle 皇牌混合拍型，224g 輕快揮速非常適合雙打攻守切換' },
+  { id: 'picklepoppers-harbour-hybrid-16', brand: 'PicklePoppers', model: 'Harbour Breeze Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.4"', priceHkd: 1050, power: 8.5, control: 9.1, spin: 9.0, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '香港本土品牌混合全能拍，專為港式快節奏雙打調校輕巧手感' },
+  { id: 'mark-kinetic-hybrid-16', brand: 'Mark Pickleball', model: 'Mark Kinetic Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 225, handleIn: '5.5"', priceHkd: 1350, power: 8.8, control: 9.0, spin: 9.2, forgiveness: 9.0, speed: 8.9, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '克維拉碳纖混編混合戰拍，兼顧高旋轉咬球與寬容甜區' },
+  { id: 'apes-pulse-s-16', brand: 'Pickleball Apes', model: 'Pulse S Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 226, handleIn: '5.5"', priceHkd: 1580, power: 8.9, control: 9.1, spin: 9.3, forgiveness: 9.0, speed: 8.9, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '芳綸混編混合型旗艦，食波極深、甜區寬大且抽擊穩定' },
+  { id: 'slyce-balance-hybrid-16', brand: 'Slyce Sports', model: 'Slyce Aero Balance Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 225, handleIn: '5.4"', priceHkd: 1320, power: 8.6, control: 9.0, spin: 9.0, forgiveness: 9.0, speed: 9.0, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '低揮重平衡設計混合拍，網前快擋轉向極快且護腕省力' },
+  { id: 'triggergrip-ergo-hybrid-16', brand: 'Trigger Grip Pro', model: 'Trigger Pro Ergo Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 225, handleIn: '5.5"', priceHkd: 1380, power: 8.7, control: 9.0, spin: 9.0, forgiveness: 9.0, speed: 8.9, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '人體工學防滑握把混合拍，減少握拍緊繃感提升網前手速' },
+  { id: 'kitchenblockers-dink-hybrid-16', brand: 'Kitchen Blockers', model: 'KB Dink & Drive Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.4"', priceHkd: 1250, power: 8.6, control: 9.1, spin: 9.1, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '香港社群熱捧全能混合拍，廚房線搓波同反擊抽殺一拍兼顧' },
+  { id: 'gearbox-gx2-power-hybrid-16', brand: 'Gearbox', model: 'GX2 Power Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1980, power: 9.0, control: 8.8, spin: 9.0, forgiveness: 8.8, speed: 8.6, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '新一代 16mm 混合型碳管重炮全能拍，永不塌芯高耐用度' },
 
-  // 5. CRBN (6)
-  { id: 'crbn-trufoam-barrage-14', brand: 'CRBN', model: 'TruFoam Barrage 14mm', shape: 'Elongated', coreMm: 14, weightG: 224, handleIn: '5.5"', priceHkd: 1850, power: 9.1, control: 8.5, spin: 9.4, forgiveness: 8.3, speed: 8.7, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '100% 全泡棉核心兼顧 14mm 快彈球速、超長食波旋轉與耐用度' },
+  // ==========================================================================
+  // C. 標準型 Standard (40 支 — 經典 16"×8" 黃金比例、甜區正中、平衡全能)
+  // ==========================================================================
+  { id: 'selkirk-vanguard-control-epic', brand: 'Selkirk', model: 'Vanguard Control Epic 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 1780, power: 8.0, control: 9.5, spin: 9.1, forgiveness: 9.2, speed: 9.0, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '經典標準型拍框配原碳纖與 16mm 厚芯，網前搓波手感極致細膩' },
+  { id: 'selkirk-luxx-control-air-16', brand: 'Selkirk', model: 'LUXX Control Air Epic 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 2180, power: 7.8, control: 9.6, spin: 9.0, forgiveness: 9.2, speed: 9.1, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '標準比例頂級控球神拍，破風開孔配 16mm 厚芯網前卸力精準' },
+  { id: 'selkirk-amped-pro-epic-16', brand: 'Selkirk', model: 'Amped Pro Air Epic 16mm', shape: 'Standard', coreMm: 16, weightG: 225, handleIn: '5.25"', priceHkd: 1650, power: 8.4, control: 9.2, spin: 9.0, forgiveness: 9.1, speed: 8.9, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '經典標準型破風吸震拍，甜區正中易控且非常保護手肘關節' },
+  { id: 'joola-radius-cgs-14', brand: 'JOOLA', model: 'Radius CGS 14mm', shape: 'Standard', coreMm: 14, weightG: 221, handleIn: '5.0"', priceHkd: 1380, power: 8.3, control: 9.0, spin: 9.2, forgiveness: 9.0, speed: 9.3, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '乒乓球拍靈感標準圓弧拍型，221g 手腕轉向極快搓拉俱佳' },
+  { id: 'joola-solaire-cfs-14', brand: 'JOOLA', model: 'Solaire CFS 14mm', shape: 'Standard', coreMm: 14, weightG: 224, handleIn: '5.25"', priceHkd: 1480, power: 8.5, control: 8.9, spin: 9.1, forgiveness: 8.9, speed: 9.0, feel: 'balanced', styleLook: 'pastel', armFriendly: true, tag: '經典標準拍框配碳纖摩擦拍面，攻守平衡最易建立穩定擊球節奏' },
+  { id: 'crbn-3-classic-16', brand: 'CRBN', model: 'CRBN 3 Classic 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 1380, power: 8.2, control: 9.3, spin: 9.0, forgiveness: 9.1, speed: 8.9, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '純黑經典標準型控球拍，甜區正中紮實，控落點極之穩陣' },
+  { id: 'crbn-trufoam-1-16', brand: 'CRBN', model: 'TruFoam Genesis 1 Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 225, handleIn: '5.25"', priceHkd: 1850, power: 8.6, control: 9.2, spin: 9.3, forgiveness: 9.1, speed: 8.9, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '全泡棉標準型競技戰拍，永不塌芯兼備正中甜點與超長食波感' },
+  { id: 'sixzero-quartz-15', brand: 'Six Zero', model: 'Quartz 15mm', shape: 'Standard', coreMm: 15, weightG: 221, handleIn: '5.0"', priceHkd: 820, power: 8.0, control: 9.1, spin: 8.9, forgiveness: 9.1, speed: 9.1, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '820 蚊內標準型高性價比原碳纖拍，輕巧易上手粉嫩配色耐看' },
+  { id: 'franklin-jet-carbon-16', brand: 'Franklin', model: 'Pro Carbon Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.0"', priceHkd: 980, power: 8.1, control: 9.0, spin: 8.8, forgiveness: 9.0, speed: 8.9, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '經典標準比例 16mm 碳纖拍，重心平衡好控適合進階穩定練習' },
+  { id: 'franklin-aura-standard-16', brand: 'Franklin', model: 'Aura All-Court Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 222, handleIn: '5.125"', priceHkd: 1120, power: 8.2, control: 9.1, spin: 8.9, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '222g 輕巧標準型全能拍，甜區位置正中易找，雙打網前順手' },
+  { id: 'vatic-prism-standard-16', brand: 'Vatic Pro', model: 'Prism Classic Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.125"', priceHkd: 780, power: 8.0, control: 9.3, spin: 9.0, forgiveness: 9.2, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '780 蚊內標準比例控球拍，吸震柔和、放短波與對拉極度穩定' },
+  { id: 'vatic-saga-standard-16', brand: 'Vatic Pro', model: 'Saga Classic Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 225, handleIn: '5.25"', priceHkd: 1120, power: 8.5, control: 9.1, spin: 9.1, forgiveness: 9.1, speed: 8.9, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '標準比例全能進攻拍，兼顧正中甜區穩定度與充裕底線反擊彈力' },
+  { id: '11six24-monarch-jelly-16', brand: '11SIX24', model: 'Monarch Jelly Bean Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 222, handleIn: '5.25"', priceHkd: 790, power: 8.0, control: 9.2, spin: 8.9, forgiveness: 9.2, speed: 9.1, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '790 蚊內超抵玩標準型神拍，手感柔和護手且攻守轉換極平衡' },
+  { id: '11six24-vapor-jelly-16', brand: '11SIX24', model: 'Vapor Jelly Bean Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 850, power: 8.2, control: 9.2, spin: 9.0, forgiveness: 9.2, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '經典標準比例升級版，高容錯正中甜區幫助波友穩定提升勝率' },
+  { id: 'bnb-drip-16', brand: 'Bread & Butter', model: 'Drip Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 225, handleIn: '5.25"', priceHkd: 1320, power: 8.5, control: 9.1, spin: 9.1, forgiveness: 9.1, speed: 8.9, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '潮牌標準比例全能戰拍，甜區正中紮實且網前變線反應靈敏' },
+  { id: 'proton-series-one-square-15', brand: 'Proton', model: 'Series One Type A Square 15mm', shape: 'Standard', coreMm: 15, weightG: 225, handleIn: '5.25"', priceHkd: 2150, power: 8.7, control: 9.2, spin: 9.5, forgiveness: 9.1, speed: 8.9, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '經典方正標準拍面配航太超粗糙表層，正中甜點咬球旋轉極致' },
+  { id: 'engage-encore-pro-16', brand: 'Engage', model: 'Encore Pro Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.0"', priceHkd: 1480, power: 8.2, control: 9.3, spin: 8.9, forgiveness: 9.2, speed: 9.0, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '美製經典標準控球拍，軟彈吸震核心非常適合網前細膩搓波' },
+  { id: 'engage-poach-icon-16', brand: 'Engage', model: 'Poach Icon Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.0"', priceHkd: 1580, power: 8.4, control: 9.2, spin: 9.0, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '雙打網前攔截利器，標準黃金比例揮拍重心極平衡' },
+  { id: 'luzz-control-classic-16', brand: 'Luzz', model: 'Control Classic Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 890, power: 8.2, control: 9.2, spin: 9.0, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: 'Luzz 標準型控球戰拍，甜區正中好找且 890 蚊內性價比極高' },
+  { id: 'luzz-fusion-standard-16', brand: 'Luzz', model: 'Fusion All-Court Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 225, handleIn: '5.25"', priceHkd: 1150, power: 8.6, control: 9.1, spin: 9.1, forgiveness: 9.1, speed: 8.9, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '熱壓一體標準型全能拍，底線抽擊與網前截擊表現平均無短板' },
+  { id: 'rpm-control-core-16', brand: 'RPM', model: 'Control Core Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 1380, power: 8.4, control: 9.2, spin: 9.3, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '高摩擦咬球拍面配標準平衡拍框，控球落點精準兼備強烈旋轉' },
+  { id: 'rpm-allcourt-standard-14', brand: 'RPM', model: 'All-Court Standard 14mm', shape: 'Standard', coreMm: 14, weightG: 222, handleIn: '5.25"', priceHkd: 1380, power: 8.7, control: 8.7, spin: 9.3, forgiveness: 8.8, speed: 9.2, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '14mm 快彈標準型全能拍，出波爽脆且正中甜區容易發力' },
+  { id: 'everyday-classic-standard-16', brand: 'Everyday', model: 'Classic Everyday Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 223, handleIn: '5.25"', priceHkd: 980, power: 8.2, control: 9.1, spin: 8.9, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: 'Everyday 主打入門至進階標準全能拍，清雅外型日常打波百搭順手' },
+  { id: 'everyday-studio-standard-14', brand: 'Everyday', model: 'Studio Pop Standard 14mm', shape: 'Standard', coreMm: 14, weightG: 221, handleIn: '5.25"', priceHkd: 1050, power: 8.6, control: 8.7, spin: 8.9, forgiveness: 8.9, speed: 9.2, feel: 'pop', styleLook: 'pastel', armFriendly: true, tag: '221g 輕巧快彈標準拍，輕鬆借力適合追求爽脆手感嘅波友' },
+  { id: 'social-court-classic-16', brand: 'Social', model: 'Court Classic Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 1080, power: 8.3, control: 9.1, spin: 8.9, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '經典標準比例配時尚撞色塗裝，攻守平衡好上手極具話題性' },
+  { id: 'social-vibe-standard-14', brand: 'Social', model: 'Vibe Speed Standard 14mm', shape: 'Standard', coreMm: 14, weightG: 221, handleIn: '5.25"', priceHkd: 1120, power: 8.6, control: 8.7, spin: 9.0, forgiveness: 8.9, speed: 9.3, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '221g 輕量快彈標準拍，網前雙打連環快擋節奏明快' },
+  { id: 'enhance-prime-standard-16', brand: 'Enhance', model: 'Prime Control Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 1250, power: 8.4, control: 9.2, spin: 9.0, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '高穩定度標準型碳纖戰拍，強化拍框抗扭力令正中甜區更紮實' },
+  { id: 'enhance-core-standard-14', brand: 'Enhance', model: 'Core Response Standard 14mm', shape: 'Standard', coreMm: 14, weightG: 222, handleIn: '5.25"', priceHkd: 1250, power: 8.7, control: 8.7, spin: 9.0, forgiveness: 8.9, speed: 9.2, feel: 'pop', styleLook: 'stealth', armFriendly: false, tag: '14mm 高回饋標準型進攻拍，適合喜歡清脆手感與快速反擊波友' },
+  { id: 'arronax-performance-standard-16', brand: 'Arronax', model: 'Performance Classic Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 720, power: 8.2, control: 9.0, spin: 8.8, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '香港新手進階熱選標準型原碳纖拍，720 蚊內性價比極高' },
+  { id: 'arronax-swift-standard-14', brand: 'Arronax', model: 'Swift Carbon Standard 14mm', shape: 'Standard', coreMm: 14, weightG: 221, handleIn: '5.25"', priceHkd: 750, power: 8.5, control: 8.6, spin: 8.8, forgiveness: 8.9, speed: 9.2, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '221g 輕巧爽彈標準拍，750 蚊內輕鬆享受快節奏網前對攻' },
+  { id: 'honolulu-j3k-standard-16', brand: 'Honolulu Sword & Shield', model: 'J3K Classic Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 1520, power: 8.5, control: 9.3, spin: 9.3, forgiveness: 9.2, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: 'Honolulu 經典標準比例旗艦，食波極深、甜區正中控球一流' },
+  { id: 'friday-original-16', brand: 'Friday', model: 'Original Thermoformed Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 780, power: 8.4, control: 9.0, spin: 8.9, forgiveness: 9.1, speed: 9.0, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '風靡北美與香港嘅原碳纖熱壓標準拍，780 蚊內全能超抵玩' },
+  { id: 'spartus-gladius-16', brand: 'Spartus', model: 'Gladius Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 950, power: 8.3, control: 9.2, spin: 9.0, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: 'Spartus 經典標準型控球拍，柔順吸震核心令網前搓波極有信心' },
+  { id: 'pakle-classic-standard-16', brand: 'Pakle Pickleball', model: 'Classic Pro Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 1050, power: 8.4, control: 9.1, spin: 9.0, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: 'Pakle 經典標準比例全能拍，重量重心平衡最適合進階波友打磨技術' },
+  { id: 'picklepoppers-classic-pop-16', brand: 'PicklePoppers', model: 'Classic Pop Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 223, handleIn: '5.25"', priceHkd: 980, power: 8.3, control: 9.1, spin: 9.0, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '香港本土品牌標準比例全能拍，甜區正中好上手兼具獨特港式設計' },
+  { id: 'mark-one-16', brand: 'Mark Pickleball', model: 'Mark One Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 225, handleIn: '5.25"', priceHkd: 1280, power: 8.6, control: 9.1, spin: 9.2, forgiveness: 9.1, speed: 9.0, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: 'Mark 成名標準比例克維拉混編拍，正中甜區穩定度極高' },
+  { id: 'apes-harmony-standard-16', brand: 'Pickleball Apes', model: 'Harmony Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 1480, power: 8.4, control: 9.3, spin: 9.2, forgiveness: 9.2, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '芳綸纖維標準控球旗艦，柔和減震護手同時保持細膩落點控制' },
+  { id: 'slyce-control-standard-16', brand: 'Slyce Sports', model: 'Slyce Control Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 1280, power: 8.4, control: 9.2, spin: 9.0, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '低重心黃金比例標準拍，減少手腕疲勞同時提升網前控制精度' },
+  { id: 'triggergrip-classic-standard-16', brand: 'Trigger Grip Pro', model: 'Trigger Pro Classic Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 1350, power: 8.4, control: 9.2, spin: 9.0, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '人體工學扳機握把配經典標準拍面，握持穩固防滑不費力' },
+  { id: 'kitchenblockers-reset-standard-16', brand: 'Kitchen Blockers', model: 'KB Reset Master Standard 16mm', shape: 'Standard', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 1180, power: 8.4, control: 9.2, spin: 9.0, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '香港社群熱捧標準比例控場拍，甜區正中紮實專治對手重殺' },
+
+  // ==========================================================================
+  // D. 寬版型 Widebody (40 支 — 超大好打甜區、最高容錯率、網前轉向極靈活)
+  // ==========================================================================
+  { id: 'joola-scorpeus-pro-v-14', brand: 'JOOLA', model: 'Scorpeus Pro V 14mm', shape: 'Widebody', coreMm: 14, weightG: 221, handleIn: '5.25"', priceHkd: 2380, power: 8.9, control: 8.3, spin: 9.1, forgiveness: 9.2, speed: 9.5, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '221g 輕快寬版配 14mm 快彈芯，網前快擋手速頂尖' },
+  { id: 'joola-scorpeus-pro-v-16', brand: 'JOOLA', model: 'Scorpeus Pro V 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 2380, power: 8.5, control: 9.1, spin: 9.2, forgiveness: 9.5, speed: 9.2, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '16mm 控球版寬版旗艦，超大好打甜區兼顧網前卸力擋殺' },
+  { id: 'selkirk-luxx-control-air-s2', brand: 'Selkirk', model: 'LUXX Control Air S2 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '4.5"', priceHkd: 2180, power: 7.7, control: 9.7, spin: 9.0, forgiveness: 9.7, speed: 9.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '極致大甜區寬版控球王，221g 輕巧零門檻減震護手' },
+  { id: 'selkirk-slk-halo-max-16', brand: 'Selkirk', model: 'SLK Halo Control Max 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '4.85"', priceHkd: 1180, power: 7.9, control: 9.3, spin: 8.9, forgiveness: 9.5, speed: 9.1, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '高性價比 16mm 寬版控球拍，成塊拍面都好打極適合雙打' },
+  { id: 'selkirk-slk-omega-max-14', brand: 'Selkirk', model: 'SLK Omega Max 14mm', shape: 'Widebody', coreMm: 14, weightG: 221, handleIn: '4.85"', priceHkd: 1280, power: 8.5, control: 8.8, spin: 9.0, forgiveness: 9.3, speed: 9.3, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '221g 輕快寬版快彈拍，大甜區兼備爽脆出波與網前搶攻速度' },
   { id: 'crbn-2-classic-16', brand: 'CRBN', model: 'CRBN 2 Classic 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '4.75"', priceHkd: 1380, power: 7.5, control: 9.4, spin: 8.8, forgiveness: 9.6, speed: 9.2, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '221g 經典 16mm 寬版控球神拍，成塊拍面都好打穩如泰山' },
   { id: 'crbn-2x-16', brand: 'CRBN', model: 'CRBN 2X Power 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.0"', priceHkd: 1750, power: 8.7, control: 9.0, spin: 9.2, forgiveness: 9.4, speed: 9.1, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '一體熱壓寬版進攻控球旗艦，既有大甜區又具備紮實反擊彈力' },
   { id: 'crbn-trufoam-2-14', brand: 'CRBN', model: 'TruFoam Genesis 2 14mm', shape: 'Widebody', coreMm: 14, weightG: 224, handleIn: '5.0"', priceHkd: 1850, power: 8.9, control: 8.7, spin: 9.3, forgiveness: 9.3, speed: 9.3, feel: 'pop', styleLook: 'stealth', armFriendly: true, tag: '全泡棉寬版快彈旗艦，網前快擋手速與強烈上旋兼備' },
-  { id: 'crbn-3x-16', brand: 'CRBN', model: 'CRBN 3X Power 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.25"', priceHkd: 1750, power: 9.0, control: 8.6, spin: 9.2, forgiveness: 8.6, speed: 8.4, feel: 'balanced', styleLook: 'stealth', armFriendly: false, tag: '一體熱壓混合進攻旗艦，16mm 厚芯兼顧重抽穿透力與寬容甜區' },
-  { id: 'crbn-1x-16', brand: 'CRBN', model: 'CRBN 1X Power 16mm', shape: 'Elongated', coreMm: 16, weightG: 230, handleIn: '5.5"', priceHkd: 1750, power: 9.2, control: 8.4, spin: 9.3, forgiveness: 8.1, speed: 8.1, feel: 'balanced', styleLook: 'stealth', armFriendly: false, tag: '純黑極簡 230g 加長重炮，5.5 吋長柄底線抽殺力度十足' },
-
-  // 6. Paddletek (3)
-  { id: 'paddletek-honeyfoam-tkox-16', brand: 'Paddletek', model: 'Honeyfoam TKO-X 16mm', shape: 'Elongated', coreMm: 16, weightG: 230, handleIn: '5.75"', priceHkd: 2050, power: 9.4, control: 8.5, spin: 9.3, forgiveness: 8.1, speed: 8.0, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '蜂巢泡棉 16mm 加長重炮，5.75 吋超長柄雙手反手爆發力驚人' },
-  { id: 'paddletek-bantam-tkocx-14', brand: 'Paddletek', model: 'Bantam TKO-CX 14.3mm', shape: 'Elongated', coreMm: 14, weightG: 227, handleIn: '5.75"', priceHkd: 1980, power: 9.5, control: 8.1, spin: 9.2, forgiveness: 7.9, speed: 8.3, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '職業賽場著名重炮拍，5.75 吋超長柄配 14.3mm 爆裂彈力' },
-  { id: 'paddletek-tempest-wave-proc', brand: 'Paddletek', model: 'Tempest Wave Pro-C 14.3mm', shape: 'Hybrid', coreMm: 14, weightG: 221, handleIn: '5.25"', priceHkd: 1720, power: 8.5, control: 9.1, spin: 8.9, forgiveness: 9.1, speed: 9.3, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '221g 輕快混合控球經典，拍頭輕巧網前快擋轉向極靈活' },
-
-  // 7. Vatic Pro (6)
-  { id: 'vatic-vsol-tour-16', brand: 'Vatic Pro', model: 'V-SOL Tour 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1150, power: 8.9, control: 8.9, spin: 9.2, forgiveness: 9.0, speed: 8.9, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '競技級全泡棉 16mm 混合拍，兼顧線性抽擊、吸震控球與長柄' },
-  { id: 'vatic-prism-flash-16', brand: 'Vatic Pro', model: 'Prism Flash 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.3"', priceHkd: 780, power: 8.0, control: 9.2, spin: 9.0, forgiveness: 9.2, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '全球公認入門進階混合神王，780 蚊內攻守兼備高容錯首選' },
+  { id: 'sixzero-coral-widebody-16', brand: 'Six Zero', model: 'Coral Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.3"', priceHkd: 1580, power: 8.4, control: 9.4, spin: 9.2, forgiveness: 9.6, speed: 9.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '221g 輕巧寬版雙層複合控球拍，超大好打甜區極易上手' },
+  { id: 'sixzero-sapphire-16', brand: 'Six Zero', model: 'Sapphire 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.25"', priceHkd: 880, power: 7.9, control: 9.2, spin: 8.8, forgiveness: 9.5, speed: 9.2, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '高性價比 16mm 寬版神拍，880 蚊內超好控易上手' },
+  { id: 'franklin-fs-tour-tempo-16', brand: 'Franklin', model: 'FS Tour Tempo 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.0"', priceHkd: 1220, power: 7.9, control: 9.2, spin: 8.8, forgiveness: 9.3, speed: 8.9, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '16mm 寬版競技系列，成塊拍面都好打穩定控球高性價比' },
+  { id: 'franklin-fs-tour-tempo-14', brand: 'Franklin', model: 'FS Tour Tempo 14mm', shape: 'Widebody', coreMm: 14, weightG: 221, handleIn: '5.0"', priceHkd: 1220, power: 8.5, control: 8.7, spin: 8.9, forgiveness: 9.2, speed: 9.3, feel: 'pop', styleLook: 'pastel', armFriendly: false, tag: '14mm 爽彈寬版競技拍，網前雙打快速平抽擋殺反應極快' },
   { id: 'vatic-prism-bloom-16', brand: 'Vatic Pro', model: 'Prism Bloom 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.3"', priceHkd: 780, power: 7.8, control: 9.4, spin: 9.0, forgiveness: 9.6, speed: 9.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '221g 寬版控球神王！罕有 5.3 吋長柄配超大甜區，780 蚊內無敵' },
   { id: 'vatic-vsol-bloom-16', brand: 'Vatic Pro', model: 'V-SOL Pro Bloom 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.3"', priceHkd: 1150, power: 8.4, control: 9.3, spin: 9.1, forgiveness: 9.5, speed: 9.3, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '全泡棉 16mm 寬版競技拍，吸震護手同時保留充裕反擊彈力' },
-  { id: 'vatic-oni-flash-16', brand: 'Vatic Pro', model: 'Oni Flash 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.3"', priceHkd: 1180, power: 8.9, control: 8.7, spin: 9.1, forgiveness: 8.9, speed: 8.9, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '雙層泡棉浮動核心 16mm 混合進攻拍，兼顧炸裂彈力與護手' },
-  { id: 'vatic-saga-flash-16', brand: 'Vatic Pro', model: 'Saga Flash 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.3"', priceHkd: 1120, power: 8.7, control: 9.0, spin: 9.1, forgiveness: 9.1, speed: 8.9, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '柔和可控版進攻混合拍，既有充裕底線彈力又保留細膩放短手感' },
-
-  // 8. Gearbox (4)
-  { id: 'gearbox-gx2-power-hybrid-16', brand: 'Gearbox', model: 'GX2 Power Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1980, power: 9.0, control: 8.8, spin: 9.0, forgiveness: 8.8, speed: 8.6, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '新一代 16mm 混合型碳管重炮全能拍，永不塌芯高耐用度' },
-  { id: 'gearbox-pro-control-widebody', brand: 'Gearbox', model: 'Pro Control Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 2150, power: 8.2, control: 9.5, spin: 9.1, forgiveness: 9.5, speed: 9.1, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: 'SST 全碳管寬版控球旗艦，永不塌芯兼備超大好打甜區與護手吸震' },
-  { id: 'gearbox-pro-ultimate-16', brand: 'Gearbox', model: 'Pro Ultimate Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 2150, power: 8.8, control: 9.1, spin: 9.1, forgiveness: 8.4, speed: 8.4, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: 'SST 全碳管無蜂巢結構永不塌芯，16mm 柔順食波與精準重抽' },
-  { id: 'gearbox-cx14e-14', brand: 'Gearbox', model: 'CX14E Ultimate Power 14mm', shape: 'Elongated', coreMm: 14, weightG: 227, handleIn: '5.625"', priceHkd: 1680, power: 8.9, control: 8.3, spin: 8.8, forgiveness: 8.1, speed: 8.6, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '破風超薄 14mm 全碳管加長拍，5.625 吋超長雙手反手握把' },
-
-  // 9. Engage (3)
-  { id: 'engage-x2-elongated-16', brand: 'Engage', model: 'X2 Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.75"', priceHkd: 1950, power: 8.9, control: 9.0, spin: 9.2, forgiveness: 8.4, speed: 8.4, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '5.75 吋超長柄配 16mm 減震吸能核心，護手同時兼顧底線重抽' },
-  { id: 'engage-pursuit-pro1-16', brand: 'Engage', model: 'Pursuit Pro1 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.75"', priceHkd: 2050, power: 9.0, control: 8.8, spin: 9.2, forgiveness: 8.2, speed: 8.4, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '5.75 吋超長握把配 16mm 專利吸震核心，美製競技旗艦' },
-  { id: 'engage-pursuit-pro-ex-16', brand: 'Engage', model: 'Pursuit Pro EX 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.0"', priceHkd: 1980, power: 8.0, control: 9.4, spin: 9.0, forgiveness: 9.6, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '224g 輕量 16mm 寬版控球旗艦，成塊拍面都好打擋重波穩陣' },
-  // 10. Bread & Butter (4)
-  { id: 'bnb-fat-boy-16', brand: 'Bread & Butter', model: 'Fat Boy 16mm', shape: 'Widebody', coreMm: 16, weightG: 227, handleIn: '5.3"', priceHkd: 1450, power: 8.5, control: 9.2, spin: 9.1, forgiveness: 9.6, speed: 9.0, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '全球大熱潮牌寬版神拍！極高抗扭穩定度與超大甜區，擋重殺穩如泰山' },
-  { id: 'bnb-loco-2-16', brand: 'Bread & Butter', model: 'Loco 2 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.3"', priceHkd: 1350, power: 8.9, control: 8.8, spin: 9.1, forgiveness: 9.0, speed: 8.9, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '高人氣 16mm 雙密度泡棉混合進攻神拍，兼顧穿透力與潮牌外型' },
-  { id: 'bnb-filth-16', brand: 'Bread & Butter', model: 'Filth 16mm', shape: 'Elongated', coreMm: 16, weightG: 230, handleIn: '5.5"', priceHkd: 1320, power: 9.2, control: 8.2, spin: 9.0, forgiveness: 8.0, speed: 8.0, feel: 'balanced', styleLook: 'stealth', armFriendly: false, tag: '230g 街頭潮牌加長戰拍，紮實一體結構底線重抽威力十足' },
-  { id: 'bnb-shogun-16', brand: 'Bread & Butter', model: 'Shogun 16mm', shape: 'Elongated', coreMm: 16, weightG: 230, handleIn: '5.5"', priceHkd: 1450, power: 9.0, control: 8.7, spin: 9.3, forgiveness: 8.4, speed: 8.1, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '鈦絲碳纖編織加長戰拍，柔順食波手感與浮世繪潮牌美學' },
-
-  // 11. Volair (3)
-  { id: 'volair-mach-2-forza-16', brand: 'Volair', model: 'Mach 2 Forza 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.5"', priceHkd: 1480, power: 8.1, control: 9.5, spin: 9.3, forgiveness: 9.6, speed: 9.2, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '寬版控球天花板！稀有 5.5 吋長柄配超大甜區與頂級咬球旋轉' },
-  { id: 'volair-mach-1-forza-16', brand: 'Volair', model: 'Mach 1 Forza 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1480, power: 8.8, control: 8.9, spin: 9.3, forgiveness: 8.4, speed: 8.4, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '加長型高旋轉全能戰拍，兼顧底線抽擊延伸感與細膩控球' },
-  { id: 'volair-ctrl-2-forza-14', brand: 'Volair', model: 'CTRL 2 Forza 14mm', shape: 'Widebody', coreMm: 14, weightG: 221, handleIn: '5.5"', priceHkd: 1420, power: 8.6, control: 8.7, spin: 9.1, forgiveness: 9.3, speed: 9.4, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '221g 超敏捷寬版快彈拍，網前雙打連環搶攻反應快人一步' },
-
-  // 12. Luzz (3)
-  { id: 'luzz-glider-16', brand: 'Luzz', model: 'Glider 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.5"', priceHkd: 1280, power: 8.2, control: 9.5, spin: 9.1, forgiveness: 9.4, speed: 9.1, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '16mm 柔順控球混合拍，網前搓軟波同卸力擋殺極度精準護手' },
-  { id: 'luzz-pro-cannon-16', brand: 'Luzz', model: 'Pro Cannon 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 790, power: 9.0, control: 8.6, spin: 9.0, forgiveness: 8.8, speed: 8.8, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '亞洲高人氣 16mm 混合重炮拍，5.5 吋長柄配紮實彈力超抵玩' },
-  { id: 'luzz-tornado-14', brand: 'Luzz', model: 'Tornado 14mm', shape: 'Elongated', coreMm: 14, weightG: 224, handleIn: '5.5"', priceHkd: 980, power: 9.1, control: 8.2, spin: 9.0, forgiveness: 8.2, speed: 8.8, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '高性價比 14mm 加長進攻拍，爽脆彈力底線抽殺極具威脅' },
-
-  // 13. Ronbus (3)
-  { id: 'ronbus-pulsar-fx-r1-16', brand: 'Ronbus', model: 'Pulsar FX R1.16 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.5"', priceHkd: 1380, power: 8.7, control: 9.0, spin: 9.3, forgiveness: 9.0, speed: 9.0, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '破風弧形 16mm 混合全能拍，揮速流暢兼備強烈上旋咬球感' },
-  { id: 'ronbus-ripple-r2-14', brand: 'Ronbus', model: 'Ripple R2.14 14mm', shape: 'Hybrid', coreMm: 14, weightG: 224, handleIn: '5.5"', priceHkd: 1650, power: 9.3, control: 8.3, spin: 9.4, forgiveness: 8.5, speed: 9.1, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '懸浮網格緩衝科技 14mm 混合猛獸，兼顧頂級爆炸力與食波感' },
-  { id: 'ronbus-ev1-16', brand: 'Ronbus', model: 'R1.16 Classic 16mm', shape: 'Hybrid', coreMm: 16, weightG: 221, handleIn: '5.5"', priceHkd: 950, power: 8.1, control: 9.3, spin: 9.1, forgiveness: 9.1, speed: 9.2, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '221g 輕巧 16mm 混合控球長青款，手腕靈活易控性價比極高' },
-
-  // 14. Diadem (3)
-  { id: 'diadem-warrior-edge-16', brand: 'Diadem', model: 'Warrior Edge 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.3"', priceHkd: 1580, power: 8.5, control: 9.1, spin: 9.0, forgiveness: 8.6, speed: 8.6, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '蝕刻碳纖拍面配 16mm 柔順厚芯，底線穩定拉球與放網俱佳' },
-  { id: 'diadem-rush-16', brand: 'Diadem', model: 'Rush 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 980, power: 8.3, control: 8.9, spin: 8.8, forgiveness: 9.0, speed: 8.9, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '224g 輕快 16mm 混合全能拍，適合初階進階波友輕鬆提升穩定度' },
-  { id: 'diadem-hush-14', brand: 'Diadem', model: 'Hush 14mm', shape: 'Widebody', coreMm: 14, weightG: 221, handleIn: '5.25"', priceHkd: 1480, power: 8.6, control: 8.8, spin: 8.7, forgiveness: 9.2, speed: 9.2, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '低噪吸震設計配 221g 輕快寬版，屋苑室內場打波舒適又護手' },
-
-  // 15. Honolulu Sword & Shield (3)
-  { id: 'honolulu-j2cr-16', brand: 'Honolulu Sword & Shield', model: 'J2CR 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.5"', priceHkd: 1550, power: 8.6, control: 9.3, spin: 9.4, forgiveness: 9.2, speed: 9.1, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '混合拍型全能王者，224g 輕快揮速配全泡棉 16mm 核心全能頂班' },
-  { id: 'honolulu-j7k-pro-16', brand: 'Honolulu Sword & Shield', model: 'J7K Pro 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1580, power: 9.0, control: 8.8, spin: 9.3, forgiveness: 8.4, speed: 8.4, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '加長型 16mm 控攻戰拍，兼顧底線抽擊延伸感與細膩食波手感' },
-  { id: 'honolulu-j2k-widebody-16', brand: 'Honolulu Sword & Shield', model: 'J2K+ Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.3"', priceHkd: 1520, power: 8.3, control: 9.4, spin: 9.2, forgiveness: 9.6, speed: 9.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '221g 輕巧寬版全泡棉控球神拍，超大好打甜區極易上手' },
-
-  // 16. 11SIX24 (4)
   { id: '11six24-jelly-bean-16', brand: '11SIX24', model: 'Pegasus Jelly Bean 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.3"', priceHkd: 790, power: 7.9, control: 9.2, spin: 8.8, forgiveness: 9.6, speed: 9.2, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '221g 輕巧 16mm 寬版神拍，成塊拍面都好打零門檻超抵玩' },
   { id: '11six24-pegasus-allcourt-16', brand: '11SIX24', model: 'Pegasus All-Court 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.3"', priceHkd: 1080, power: 8.5, control: 9.1, spin: 9.0, forgiveness: 9.5, speed: 9.1, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '寬版全能進攻拍，兼顧超大好打甜區與充裕網前反擊彈力' },
-  { id: '11six24-hurache-x-16', brand: '11SIX24', model: 'Hurache-X Control 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.75"', priceHkd: 880, power: 8.5, control: 9.0, spin: 9.0, forgiveness: 8.6, speed: 8.0, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '罕見 5.75 吋超長柄配 16mm 控球厚芯，網球底子高性價比首選' },
-  { id: '11six24-monarch-16', brand: '11SIX24', model: 'Monarch All Court 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1080, power: 8.8, control: 8.8, spin: 9.0, forgiveness: 9.1, speed: 8.9, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '混合型 16mm 全能進攻拍，5.5 吋長柄配寬容甜區與充裕彈力' },
-
-  // 17. Proton (4)
-  { id: 'proton-flamingo-15', brand: 'Proton', model: 'Series Three Project Flamingo 15mm', shape: 'Elongated', coreMm: 15, weightG: 227, handleIn: '5.5"', priceHkd: 2180, power: 9.1, control: 8.7, spin: 9.5, forgiveness: 8.3, speed: 8.5, feel: 'balanced', styleLook: 'pastel', armFriendly: true, tag: '航太級粗糙表面加長戰拍，超長咬球旋轉與高顏值粉紅美學兼備' },
-  { id: 'proton-series-one-15', brand: 'Proton', model: 'Series One Type A Elongated 15mm', shape: 'Elongated', coreMm: 15, weightG: 230, handleIn: '5.375"', priceHkd: 2150, power: 9.3, control: 8.5, spin: 9.6, forgiveness: 8.0, speed: 8.2, feel: 'pop', styleLook: 'stealth', armFriendly: false, tag: '230g 頂級粗糙度咬波重炮，底線暴力上旋抽擊令對手極難接殺' },
+  { id: 'bnb-fat-boy-16', brand: 'Bread & Butter', model: 'Fat Boy 16mm', shape: 'Widebody', coreMm: 16, weightG: 227, handleIn: '5.3"', priceHkd: 1450, power: 8.5, control: 9.2, spin: 9.1, forgiveness: 9.6, speed: 9.0, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '全球大熱潮牌寬版神拍！極高抗扭穩定度與超大甜區，擋重殺穩如泰山' },
   { id: 'proton-series-one-widebody-15', brand: 'Proton', model: 'Series One Type A Widebody 15mm', shape: 'Widebody', coreMm: 15, weightG: 224, handleIn: '5.25"', priceHkd: 2150, power: 8.7, control: 9.2, spin: 9.5, forgiveness: 9.4, speed: 9.1, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '224g 航太超粗糙寬版咬球控球拍，大甜區配頂級上旋摩擦表現' },
-  { id: 'proton-series-four-elongated-15', brand: 'Proton', model: 'Series Four Project Roadrunner 15mm', shape: 'Elongated', coreMm: 15, weightG: 227, handleIn: '5.5"', priceHkd: 2180, power: 9.4, control: 8.6, spin: 9.4, forgiveness: 8.2, speed: 8.4, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '雙層泡棉核心加長重炮旗艦，底線爆抽球速與高轉速壓迫力極強' },
+  { id: 'engage-pursuit-pro-ex-16', brand: 'Engage', model: 'Pursuit Pro EX 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.0"', priceHkd: 1980, power: 8.0, control: 9.4, spin: 9.0, forgiveness: 9.6, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '224g 輕量 16mm 寬版控球旗艦，成塊拍面都好打擋重波穩陣' },
+  { id: 'luzz-aero-wide-16', brand: 'Luzz', model: 'Aero Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.25"', priceHkd: 950, power: 8.1, control: 9.3, spin: 8.9, forgiveness: 9.5, speed: 9.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '221g 輕巧寬版控球拍，超大甜區大幅減少打偏失誤極適合雙打' },
+  { id: 'rpm-widebody-16', brand: 'RPM', model: 'Friction Pro Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 222, handleIn: '5.25"', priceHkd: 1450, power: 8.4, control: 9.3, spin: 9.4, forgiveness: 9.5, speed: 9.2, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '寬版大甜區配高摩擦咬球表層，網前放短波與拉旋轉吊球極佳' },
+  { id: 'everyday-sweetspot-wide-16', brand: 'Everyday', model: 'Sweetspot Max Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 220, handleIn: '5.125"', priceHkd: 980, power: 7.9, control: 9.3, spin: 8.8, forgiveness: 9.6, speed: 9.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '220g 超輕量寬版入門進階神拍，成塊拍面都好打完全唔易手攰' },
+  { id: 'social-chill-widebody-16', brand: 'Social', model: 'Chill & Dink Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.125"', priceHkd: 1050, power: 8.0, control: 9.3, spin: 8.9, forgiveness: 9.5, speed: 9.2, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '高顏值寬版控球拍，大甜區容錯率高，休閒同競技雙打都輕鬆駕馭' },
+  { id: 'enhance-shield-widebody-16', brand: 'Enhance', model: 'Shield Pro Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 223, handleIn: '5.25"', priceHkd: 1280, power: 8.3, control: 9.3, spin: 9.0, forgiveness: 9.6, speed: 9.2, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '防禦護盾級抗扭寬版拍，面對對手重殺時拍面極穩唔易震歪' },
+  { id: 'arronax-guardian-widebody-16', brand: 'Arronax', model: 'Guardian Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.125"', priceHkd: 720, power: 7.9, control: 9.2, spin: 8.8, forgiveness: 9.5, speed: 9.2, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '香港新手高性價比寬版原碳纖拍，720 蚊內大甜區建立信心首選' },
+  { id: 'honolulu-j2k-widebody-16', brand: 'Honolulu Sword & Shield', model: 'J2K+ Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.3"', priceHkd: 1520, power: 8.3, control: 9.4, spin: 9.2, forgiveness: 9.6, speed: 9.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '221g 輕巧寬版全泡棉控球神拍，超大好打甜區極易上手' },
+  { id: 'friday-wide-16', brand: 'Friday', model: 'Widebody Control 16mm', shape: 'Widebody', coreMm: 16, weightG: 222, handleIn: '5.125"', priceHkd: 780, power: 8.0, control: 9.2, spin: 8.9, forgiveness: 9.5, speed: 9.2, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '高顏值寬版原碳纖控球拍，780 蚊內超大甜區性價比極高' },
+  { id: 'spartus-apollo-16', brand: 'Spartus', model: 'Apollo Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 223, handleIn: '5.25"', priceHkd: 1180, power: 8.4, control: 9.4, spin: 9.2, forgiveness: 9.6, speed: 9.2, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '凱夫拉混編寬版控球神拍，抗扭穩定度與網前搓波手感俱佳' },
+  { id: 'pakle-comfort-widebody-16', brand: 'Pakle Pickleball', model: 'Comfort Max Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.125"', priceHkd: 1020, power: 8.0, control: 9.3, spin: 8.9, forgiveness: 9.5, speed: 9.2, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: 'Pakle 輕巧寬版控球拍，吸震護手同時提供超大容錯擊球面' },
+  { id: 'picklepoppers-dimsum-wide-16', brand: 'PicklePoppers', model: 'Sweetspot DimSum Wide 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.125"', priceHkd: 950, power: 8.0, control: 9.3, spin: 8.9, forgiveness: 9.6, speed: 9.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '香港本土品牌寬版神拍，超大甜區零門檻易控雙打網前超靈活' },
+  { id: 'mark-wide-control-16', brand: 'Mark Pickleball', model: 'Mark Wide Control 16mm', shape: 'Widebody', coreMm: 16, weightG: 223, handleIn: '5.25"', priceHkd: 1280, power: 8.3, control: 9.3, spin: 9.1, forgiveness: 9.5, speed: 9.2, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '克維拉碳纖寬版控球拍，大甜區配高咬球度，防守轉進攻極流暢' },
+  { id: 'apes-pulse-v-16', brand: 'Pickleball Apes', model: 'Pulse V Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 1580, power: 8.5, control: 9.4, spin: 9.3, forgiveness: 9.7, speed: 9.2, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '芳綸混編寬版天花板！超高抗扭穩定與柔和食波，護肘控場首選' },
+  { id: 'slyce-stability-widebody-16', brand: 'Slyce Sports', model: 'Slyce Stability Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 222, handleIn: '5.125"', priceHkd: 1280, power: 8.2, control: 9.3, spin: 9.0, forgiveness: 9.6, speed: 9.3, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '低重心寬版穩定神拍，網前反應極快且大幅減低手腕扭轉負擔' },
+  { id: 'triggergrip-wide-16', brand: 'Trigger Grip Pro', model: 'Trigger Pro Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 222, handleIn: '5.25"', priceHkd: 1350, power: 8.2, control: 9.3, spin: 9.0, forgiveness: 9.6, speed: 9.2, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '人體工學防滑扳機握把配超大甜區寬版拍面，新手與長打波友恩物' },
+  { id: 'kitchenblockers-wall-widebody-16', brand: 'Kitchen Blockers', model: 'KB The Wall Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 222, handleIn: '5.25"', priceHkd: 1180, power: 8.2, control: 9.4, spin: 9.0, forgiveness: 9.6, speed: 9.3, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '香港社群熱捧寬版防守神拍，網前快擋如銅牆鐵壁穩如泰山' },
+  { id: 'gearbox-pro-control-widebody', brand: 'Gearbox', model: 'Pro Control Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 2150, power: 8.2, control: 9.5, spin: 9.1, forgiveness: 9.5, speed: 9.1, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: 'SST 全碳管寬版控球旗艦，永不塌芯兼備超大好打甜區與護手吸震' },
+  { id: 'volair-mach-2-forza-16', brand: 'Volair', model: 'Mach 2 Forza 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.5"', priceHkd: 1480, power: 8.1, control: 9.5, spin: 9.3, forgiveness: 9.6, speed: 9.2, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '寬版控球天花板！稀有 5.5 吋長柄配超大甜區與頂級咬球旋轉' },
+  { id: 'volair-ctrl-2-forza-14', brand: 'Volair', model: 'CTRL 2 Forza 14mm', shape: 'Widebody', coreMm: 14, weightG: 221, handleIn: '5.5"', priceHkd: 1420, power: 8.6, control: 8.7, spin: 9.1, forgiveness: 9.3, speed: 9.4, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '221g 超敏捷寬版快彈拍，網前雙打連環搶攻反應快人一步' },
+  { id: 'ronbus-r2-widebody-16', brand: 'Ronbus', model: 'R2.16 Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.25"', priceHkd: 950, power: 8.0, control: 9.3, spin: 9.0, forgiveness: 9.5, speed: 9.2, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '221g 輕巧寬版原碳纖控球拍，950 蚊內細膩控球性價比極高' },
+  { id: 'diadem-hush-14', brand: 'Diadem', model: 'Hush 14mm', shape: 'Widebody', coreMm: 14, weightG: 221, handleIn: '5.25"', priceHkd: 1480, power: 8.6, control: 8.8, spin: 8.7, forgiveness: 9.2, speed: 9.2, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '低噪吸震設計配 221g 輕快寬版，屋苑室內場打波舒適又護手' },
 ];
 
 const BRANDS = Array.from(new Set(PADDLES.map((p) => p.brand)));
@@ -505,7 +577,7 @@ const QUESTIONS = [
       { v: '800_1300', label: '💴 HK$800 – $1,300 — 進階主流黃金價位', sub: '性價比最高嘅中階至高階主力戰拍' },
       { v: '1300_1800', label: '💶 HK$1,300 – $1,800 — 高階競賽級配置', sub: '配備頂級碳纖、克維拉或全泡棉核心科技' },
       { v: '1800_2300', label: '💷 HK$1,800 – $2,300 — 旗艦職業級戰拍', sub: '職業選手同款頂級旗艦規格' },
-      { v: 'unlimited', label: '💎 無預算上限 — 價錢唔係首要考慮，最緊要最啱打', sub: '不受任何價位限制，從全部 72 款球拍中選出最完美配對' },
+      { v: 'unlimited', label: '💎 無預算上限 — 價錢唔係首要考慮，最緊要最啱打', sub: '不受任何價位限制，從全部 160 款球拍中選出最完美配對' },
     ],
   },
 ];
@@ -518,6 +590,7 @@ function runMatchingEngine(ans) {
   const shapeScores = {
     Elongated: 0,
     Hybrid: 0,
+    Standard: 0,
     Widebody: 0,
   };
 
@@ -525,8 +598,10 @@ function runMatchingEngine(ans) {
   if (ans.gender === 'male') {
     shapeScores.Elongated += 6;
     shapeScores.Hybrid += 8;
+    shapeScores.Standard += 6;
   } else if (ans.gender === 'female') {
     shapeScores.Hybrid += 10;
+    shapeScores.Standard += 8;
     shapeScores.Widebody += 6;
   }
 
@@ -536,14 +611,17 @@ function runMatchingEngine(ans) {
     shapeScores.Hybrid += 14;
     shapeScores.Widebody -= 14;
   } else if (ans.bestStyle === 'allround') {
-    shapeScores.Hybrid += 18;
-    shapeScores.Elongated += 6;
-    shapeScores.Widebody += 6;
+    shapeScores.Standard += 18;
+    shapeScores.Hybrid += 17;
+    shapeScores.Elongated += 5;
+    shapeScores.Widebody += 5;
   } else if (ans.bestStyle === 'control') {
+    shapeScores.Standard += 16;
     shapeScores.Widebody += 14;
-    shapeScores.Hybrid += 14;
+    shapeScores.Hybrid += 12;
   } else if (ans.bestStyle === 'defense') {
     shapeScores.Widebody += 18;
+    shapeScores.Standard += 12;
     shapeScores.Hybrid += 10;
     shapeScores.Elongated -= 10;
   }
@@ -563,12 +641,15 @@ function runMatchingEngine(ans) {
   } else if (ans.improveStyle === 'speed') {
     shapeScores.Widebody += 14;
     shapeScores.Hybrid += 14;
+    shapeScores.Standard += 10;
     shapeScores.Elongated -= 8;
   } else if (ans.improveStyle === 'control') {
+    shapeScores.Standard += 16;
     shapeScores.Hybrid += 14;
     shapeScores.Widebody += 12;
   } else if (ans.improveStyle === 'defense') {
     shapeScores.Widebody += 18;
+    shapeScores.Standard += 12;
     shapeScores.Hybrid += 10;
     shapeScores.Elongated -= 12;
   }
@@ -579,12 +660,15 @@ function runMatchingEngine(ans) {
     shapeScores.Hybrid += 10;
   } else if (ans.racketBg === 'badminton_squash') {
     shapeScores.Hybrid += 14;
+    shapeScores.Standard += 12;
     shapeScores.Widebody += 10;
   } else if (ans.racketBg === 'table_tennis') {
+    shapeScores.Standard += 15;
     shapeScores.Hybrid += 14;
     shapeScores.Widebody += 8;
   } else if (ans.racketBg === 'none') {
     shapeScores.Widebody += 14;
+    shapeScores.Standard += 12;
     shapeScores.Hybrid += 6;
     shapeScores.Elongated -= 10;
   }
@@ -596,8 +680,10 @@ function runMatchingEngine(ans) {
     shapeScores.Widebody -= 14;
   } else if (ans.backhand === 'both') {
     shapeScores.Hybrid += 12;
+    shapeScores.Standard += 10;
     shapeScores.Elongated += 6;
   } else {
+    shapeScores.Standard += 10;
     shapeScores.Widebody += 6;
     shapeScores.Hybrid += 6;
   }
@@ -605,12 +691,17 @@ function runMatchingEngine(ans) {
   // 6. 移動反應速度 (Q8)
   if (ans.movement === 'buddha') {
     shapeScores.Widebody += 16;
+    shapeScores.Standard += 8;
     shapeScores.Hybrid += 6;
     shapeScores.Elongated -= 10;
   } else if (ans.movement === 'slow_legs') {
     shapeScores.Widebody += 14;
+    shapeScores.Standard += 10;
     shapeScores.Hybrid += 10;
     shapeScores.Elongated -= 8;
+  } else if (ans.movement === 'normal') {
+    shapeScores.Standard += 14;
+    shapeScores.Hybrid += 10;
   } else if (ans.movement === 'agile' || ans.movement === 'fast') {
     shapeScores.Hybrid += 10;
     shapeScores.Elongated += 6;
@@ -623,21 +714,26 @@ function runMatchingEngine(ans) {
     shapeScores.Widebody -= 14;
   } else if (ans.courtFormat === 'half_half') {
     shapeScores.Hybrid += 14;
+    shapeScores.Standard += 12;
     shapeScores.Elongated += 6;
   } else if (ans.courtFormat === 'doubles_mostly') {
+    shapeScores.Standard += 14;
     shapeScores.Hybrid += 12;
     shapeScores.Widebody += 6;
   } else if (ans.courtFormat === 'doubles_90') {
     shapeScores.Widebody += 10;
+    shapeScores.Standard += 10;
     shapeScores.Hybrid += 10;
   }
 
   // 8. 打偏容錯需求 (Q15)
   if (ans.offCenter === 'often') {
     shapeScores.Widebody += 18;
+    shapeScores.Standard += 8;
     shapeScores.Hybrid += 6;
     shapeScores.Elongated -= 14;
   } else if (ans.offCenter === 'sometimes') {
+    shapeScores.Standard += 15;
     shapeScores.Hybrid += 12;
   } else if (ans.offCenter === 'accurate') {
     shapeScores.Elongated += 18;
@@ -651,13 +747,16 @@ function runMatchingEngine(ans) {
     shapeScores.Hybrid += 8;
   } else if (ans.scoringZone === 'kitchen') {
     shapeScores.Widebody += 10;
+    shapeScores.Standard += 10;
     shapeScores.Hybrid += 10;
   } else {
+    shapeScores.Standard += 14;
     shapeScores.Hybrid += 12;
   }
 
   if (ans.skill === 'rookie' || ans.skill === 'potato') {
     shapeScores.Widebody += 12;
+    shapeScores.Standard += 10;
     shapeScores.Hybrid += 6;
     shapeScores.Elongated -= 8;
   } else if (ans.skill === 'high_rank' || ans.skill === 'tournament') {
@@ -668,6 +767,7 @@ function runMatchingEngine(ans) {
   const sortedShapes = [
     { shape: 'Elongated', score: shapeScores.Elongated },
     { shape: 'Hybrid', score: shapeScores.Hybrid },
+    { shape: 'Standard', score: shapeScores.Standard },
     { shape: 'Widebody', score: shapeScores.Widebody },
   ].sort((a, b) => b.score - a.score);
 
@@ -678,6 +778,8 @@ function runMatchingEngine(ans) {
       ? '加長型 (Elongated) 拍身較修長，揮拍力臂與鞭打槓桿最強，底線重抽貫穿力同延伸救波距離全場最佳。'
       : recommendedShape === 'Hybrid'
       ? '混合型 (Hybrid) 結合加長拍嘅抽擊延伸感同寬版拍嘅好打包容度，破風揮拍流暢，係現代職業與業餘攻守兼備主流首選！'
+      : recommendedShape === 'Standard'
+      ? '標準型 (Standard) 擁有最經典黃金比例（約 16" × 8"），甜區位置正中、重心平衡極佳，底線對拉同網前截擊都最易掌握節奏！'
       : '寬版型 (Widebody) 拍面較闊，成塊拍面有效好打範圍最大、轉向最輕快，網前快擋與穩守反擊極唔易打失。';
 
   // --- B. 五維能力雷達圖分數 (力量爆發、控球精準、旋轉咬球、拍面容錯、網前手速) ---
@@ -1294,10 +1396,10 @@ function CatalogView({ onSelectPaddle, onGoQuiz, theme }) {
       >
         <div>
           <h1 className="text-xl sm:text-2xl font-black" style={{ color: theme.text }}>
-            📚 {BRANDS.length} 大全球品牌 · {PADDLES.length} 款實戰球拍資料庫
+            📚 {BRANDS.length} 大全球及香港熱賣品牌 · {PADDLES.length} 款實戰球拍資料庫
           </h1>
           <p className="text-xs sm:text-sm mt-1" style={{ color: theme.muted }}>
-            涵蓋加長型、混合型與寬版型 1:1:1 平衡拍庫，點擊任何球拍卡片可查看完整五維數值
+            涵蓋加長型、混合型、標準型與寬版型 1:1:1:1 平衡拍庫，點擊任何球拍卡片可查看完整五維數值
           </p>
         </div>
         <button
@@ -1315,6 +1417,7 @@ function CatalogView({ onSelectPaddle, onGoQuiz, theme }) {
           { id: 'ALL', label: `全部球拍 (${PADDLES.length})` },
           { id: 'Elongated', label: `加長型 (${PADDLES.filter((p) => p.shape === 'Elongated').length})` },
           { id: 'Hybrid', label: `混合型 (${PADDLES.filter((p) => p.shape === 'Hybrid').length})` },
+          { id: 'Standard', label: `標準型 (${PADDLES.filter((p) => p.shape === 'Standard').length})` },
           { id: 'Widebody', label: `寬版型 (${PADDLES.filter((p) => p.shape === 'Widebody').length})` },
         ].map((tab) => {
           const active = shape === tab.id;
