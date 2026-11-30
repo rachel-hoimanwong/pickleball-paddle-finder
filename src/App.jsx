@@ -51,54 +51,64 @@ const SHAPE_LABELS = {
 };
 
 // ============================================================================
-// 2. 17 大全球品牌 × 58 款球拍資料庫（全部採用克數 weightG 及毫米 coreMm）
+// 2. 17 大全球品牌 × 72 款球拍資料庫（24 加長型 + 24 混合型 + 24 寬版型 = 1:1:1 平衡）
 // ============================================================================
 const PADDLES = [
-  // 1. JOOLA (5)
+  // 1. JOOLA (6)
   { id: 'joola-perseus-pro-v-16', brand: 'JOOLA', model: 'Perseus Pro V 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 2450, power: 9.4, control: 8.6, spin: 9.5, forgiveness: 8.0, speed: 8.1, feel: 'balanced', styleLook: 'vibrant', armFriendly: false, tag: '底線重抽旗艦戰拍，彈性邊框兼顧穿透力與上旋' },
   { id: 'joola-scorpeus-pro-v-14', brand: 'JOOLA', model: 'Scorpeus Pro V 14mm', shape: 'Widebody', coreMm: 14, weightG: 221, handleIn: '5.25"', priceHkd: 2380, power: 8.9, control: 8.3, spin: 9.1, forgiveness: 9.2, speed: 9.5, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '221g 輕快寬版配 14mm 快彈芯，網前快擋手速頂尖' },
+  { id: 'joola-scorpeus-pro-v-16', brand: 'JOOLA', model: 'Scorpeus Pro V 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 2380, power: 8.5, control: 9.1, spin: 9.2, forgiveness: 9.5, speed: 9.2, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '16mm 控球版寬版旗艦，超大好打甜區兼顧網前卸力擋殺' },
   { id: 'joola-kosmos-pro-v-16', brand: 'JOOLA', model: 'Kosmos Pro V 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 2380, power: 8.9, control: 8.8, spin: 9.3, forgiveness: 8.6, speed: 8.5, feel: 'balanced', styleLook: 'vibrant', armFriendly: false, tag: '破風弧形拍頭混合型旗艦，兼顧重抽火力與寬容甜區' },
   { id: 'joola-agassi-pro-v-14', brand: 'JOOLA', model: 'Agassi Pro V 14mm', shape: 'Elongated', coreMm: 14, weightG: 224, handleIn: '5.5"', priceHkd: 2380, power: 9.2, control: 8.1, spin: 9.3, forgiveness: 8.2, speed: 8.6, feel: 'pop', styleLook: 'stealth', armFriendly: false, tag: '延伸拍頭擴大中上部甜區，14mm 快彈抽擊極具壓迫感' },
   { id: 'joola-hyperion-c2-16', brand: 'JOOLA', model: 'Hyperion C2 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1880, power: 8.7, control: 8.9, spin: 9.2, forgiveness: 8.8, speed: 8.4, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '經典破風弧頂 16mm 全能戰拍，全碳纖包邊穩定控球' },
 
   // 2. Franklin (4)
   { id: 'franklin-c45-dynasty-16', brand: 'Franklin', model: 'C45 Dynasty 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.6"', priceHkd: 1850, power: 9.2, control: 8.6, spin: 9.3, forgiveness: 8.3, speed: 8.2, feel: 'balanced', styleLook: 'vibrant', armFriendly: false, tag: '45° 斜紋碳纖雙重構造 16mm 加長拍，重抽旋轉兼備' },
+  { id: 'franklin-c45-dynasty-14', brand: 'Franklin', model: 'C45 Dynasty 14mm', shape: 'Elongated', coreMm: 14, weightG: 224, handleIn: '5.6"', priceHkd: 1850, power: 9.4, control: 8.2, spin: 9.3, forgiveness: 8.0, speed: 8.6, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '14mm 快彈加長競技旗艦，底線抽殺出球速度與爆發力極強' },
   { id: 'franklin-c45-alw-14', brand: 'Franklin', model: 'C45 ALW Aurelius 14mm', shape: 'Hybrid', coreMm: 14, weightG: 221, handleIn: '5.3"', priceHkd: 1920, power: 9.1, control: 8.2, spin: 9.2, forgiveness: 8.7, speed: 9.5, feel: 'pop', styleLook: 'pastel', armFriendly: false, tag: '221g 超快揮速配 14mm 快彈拍芯，網前連環快擋快狠準' },
   { id: 'franklin-fs-tour-tempo-16', brand: 'Franklin', model: 'FS Tour Tempo 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.0"', priceHkd: 1220, power: 7.9, control: 9.2, spin: 8.8, forgiveness: 9.3, speed: 8.9, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '16mm 寬版競技系列，成塊拍面都好打穩定控球高性價比' },
-  { id: 'franklin-fs-tour-dynasty-14', brand: 'Franklin', model: 'FS Tour Dynasty 14mm', shape: 'Elongated', coreMm: 14, weightG: 227, handleIn: '5.6"', priceHkd: 1250, power: 8.9, control: 8.1, spin: 9.0, forgiveness: 8.1, speed: 8.4, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '5.6 吋長柄配 14mm 爽脆出球，進攻性價比極高' },
 
-  // 3. Selkirk (5)
+  // 3. Selkirk (7)
   { id: 'selkirk-luxx-control-air-16', brand: 'Selkirk', model: 'LUXX Control Air Epic 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 2180, power: 7.8, control: 9.6, spin: 9.0, forgiveness: 9.4, speed: 9.1, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '頂級控球神拍，破風開孔配 16mm 厚芯，網前卸力精準' },
+  { id: 'selkirk-luxx-control-air-s2', brand: 'Selkirk', model: 'LUXX Control Air S2 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '4.5"', priceHkd: 2180, power: 7.7, control: 9.7, spin: 9.0, forgiveness: 9.7, speed: 9.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '極致大甜區寬版控球王，221g 輕巧零門檻減震護手' },
+  { id: 'selkirk-vanguard-control-epic', brand: 'Selkirk', model: 'Vanguard Control Epic 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 1780, power: 8.0, control: 9.5, spin: 9.1, forgiveness: 9.4, speed: 9.0, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '原碳纖拍面配 16mm 控球厚芯，網前搓波手感極致細膩' },
+  { id: 'selkirk-slk-halo-max-16', brand: 'Selkirk', model: 'SLK Halo Control Max 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '4.85"', priceHkd: 1180, power: 7.9, control: 9.3, spin: 8.9, forgiveness: 9.5, speed: 9.1, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '高性價比 16mm 寬版控球拍，成塊拍面都好打極適合雙打' },
   { id: 'selkirk-power-air-hybrid', brand: 'Selkirk', model: 'Vanguard Power Air Hybrid 14mm', shape: 'Hybrid', coreMm: 14, weightG: 224, handleIn: '5.35"', priceHkd: 1980, power: 9.1, control: 8.1, spin: 9.3, forgiveness: 8.3, speed: 9.3, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '無框破風混合進攻拍，揮速極快兼容易拉出強烈上旋' },
-  { id: 'selkirk-power-air-invikta', brand: 'Selkirk', model: 'Vanguard Power Air Invikta 14mm', shape: 'Elongated', coreMm: 14, weightG: 227, handleIn: '5.25"', priceHkd: 1980, power: 9.4, control: 7.8, spin: 9.4, forgiveness: 7.8, speed: 9.0, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '經典暴力快彈加長拍，無框破風帶來炸裂底線抽擊威力' },
-  { id: 'selkirk-slk-halo-xl-16', brand: 'Selkirk', model: 'SLK Halo Control XL 16mm', shape: 'Elongated', coreMm: 16, weightG: 224, handleIn: '5.75"', priceHkd: 1180, power: 8.2, control: 9.1, spin: 9.0, forgiveness: 8.5, speed: 8.4, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '高性價比 16mm 加長控球拍，5.75 吋超長柄雙手反手極順手' },
-  { id: 'selkirk-labs-007-14', brand: 'Selkirk', model: 'Labs Project 007 Invikta 14mm', shape: 'Elongated', coreMm: 14, weightG: 227, handleIn: '5.25"', priceHkd: 2480, power: 9.4, control: 8.3, spin: 9.3, forgiveness: 8.1, speed: 8.7, feel: 'pop', styleLook: 'stealth', armFriendly: false, tag: '實驗室頂級 14mm 加長進攻拍，清脆彈力與貫穿力驚人' },
+  { id: 'selkirk-power-air-invikta', brand: 'Selkirk', model: 'Vanguard Power Air Invikta 14mm', shape: 'Elongated', coreMm: 14, weightG: 227, handleIn: '5.25"', priceHkd: 1980, power: 9.3, control: 8.0, spin: 9.4, forgiveness: 8.0, speed: 8.8, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '無框破風加長重炮，底線暴力拉抽同上旋壓制力極強' },
+  { id: 'selkirk-amped-pro-invikta', brand: 'Selkirk', model: 'Amped Pro Air Invikta 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.25"', priceHkd: 1650, power: 8.7, control: 9.0, spin: 9.0, forgiveness: 8.5, speed: 8.5, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '破風開孔加長控球拍，16mm 厚芯兼顧延伸覆蓋與護肘吸震' },
 
-  // 4. Six Zero (4)
-  { id: 'sixzero-dbd-16', brand: 'Six Zero', model: 'Double Black Diamond 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1480, power: 8.6, control: 9.0, spin: 9.2, forgiveness: 9.0, speed: 8.8, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '全球口碑神級混合全能拍，抽擊穿透力與控球容錯黃金比例' },
-  { id: 'sixzero-ruby-16', brand: 'Six Zero', model: 'Ruby 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1620, power: 8.6, control: 9.0, spin: 9.5, forgiveness: 9.0, speed: 8.5, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '100% 克維拉編織混合拍，重抽紮實有分量且極度耐磨護手' },
-  { id: 'sixzero-coral-16', brand: 'Six Zero', model: 'Coral 16mm Hybrid', shape: 'Hybrid', coreMm: 16, weightG: 221, handleIn: '5.5"', priceHkd: 1520, power: 8.4, control: 9.2, spin: 9.1, forgiveness: 9.2, speed: 9.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '221g 輕量化 16mm 混合神拍，兼顧超快手速與柔順吸震控球' },
+  // 4. Six Zero (6)
+  { id: 'sixzero-dbd-16', brand: 'Six Zero', model: 'Double Black Diamond (DBD) 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1480, power: 8.8, control: 9.0, spin: 9.3, forgiveness: 8.9, speed: 8.8, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '全球混合拍型標杆神拍，16mm 熱壓一體結構攻守旋轉極度均衡' },
+  { id: 'sixzero-ruby-16', brand: 'Six Zero', model: 'Ruby 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1650, power: 8.9, control: 9.1, spin: 9.5, forgiveness: 9.0, speed: 8.7, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '100% 紅色克維拉（Kevlar）拍面混合旗艦，食波深且旋轉咬球頂級' },
+  { id: 'sixzero-coral-hybrid-16', brand: 'Six Zero', model: 'Coral Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.5"', priceHkd: 1580, power: 8.7, control: 9.2, spin: 9.3, forgiveness: 9.1, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '雙層複合拍面混合型控攻戰拍，224g 輕快揮速兼顧細膩控球' },
+  { id: 'sixzero-coral-widebody-16', brand: 'Six Zero', model: 'Coral Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.3"', priceHkd: 1580, power: 8.4, control: 9.4, spin: 9.2, forgiveness: 9.6, speed: 9.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '221g 輕巧寬版雙層複合控球拍，超大好打甜區極易上手' },
+  { id: 'sixzero-sapphire-16', brand: 'Six Zero', model: 'Sapphire 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.25"', priceHkd: 880, power: 7.9, control: 9.2, spin: 8.8, forgiveness: 9.5, speed: 9.2, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '高性價比 16mm 寬版神拍，880 蚊內超好控易上手' },
   { id: 'sixzero-black-opal-14', brand: 'Six Zero', model: 'Black Opal 14mm', shape: 'Hybrid', coreMm: 14, weightG: 227, handleIn: '5.5"', priceHkd: 1780, power: 9.5, control: 8.1, spin: 9.4, forgiveness: 8.1, speed: 8.7, feel: 'pop', styleLook: 'stealth', armFriendly: false, tag: '14mm 航太泡棉混合重炮拍，底線抽殺球速與旋轉爆發力極強' },
 
-  // 5. CRBN (4)
+  // 5. CRBN (6)
   { id: 'crbn-trufoam-barrage-14', brand: 'CRBN', model: 'TruFoam Barrage 14mm', shape: 'Elongated', coreMm: 14, weightG: 224, handleIn: '5.5"', priceHkd: 1850, power: 9.1, control: 8.5, spin: 9.4, forgiveness: 8.3, speed: 8.7, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '100% 全泡棉核心兼顧 14mm 快彈球速、超長食波旋轉與耐用度' },
   { id: 'crbn-2-classic-16', brand: 'CRBN', model: 'CRBN 2 Classic 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '4.75"', priceHkd: 1380, power: 7.5, control: 9.4, spin: 8.8, forgiveness: 9.6, speed: 9.2, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '221g 經典 16mm 寬版控球神拍，成塊拍面都好打穩如泰山' },
+  { id: 'crbn-2x-16', brand: 'CRBN', model: 'CRBN 2X Power 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.0"', priceHkd: 1750, power: 8.7, control: 9.0, spin: 9.2, forgiveness: 9.4, speed: 9.1, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '一體熱壓寬版進攻控球旗艦，既有大甜區又具備紮實反擊彈力' },
+  { id: 'crbn-trufoam-2-14', brand: 'CRBN', model: 'TruFoam Genesis 2 14mm', shape: 'Widebody', coreMm: 14, weightG: 224, handleIn: '5.0"', priceHkd: 1850, power: 8.9, control: 8.7, spin: 9.3, forgiveness: 9.3, speed: 9.3, feel: 'pop', styleLook: 'stealth', armFriendly: true, tag: '全泡棉寬版快彈旗艦，網前快擋手速與強烈上旋兼備' },
   { id: 'crbn-3x-16', brand: 'CRBN', model: 'CRBN 3X Power 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.25"', priceHkd: 1750, power: 9.0, control: 8.6, spin: 9.2, forgiveness: 8.6, speed: 8.4, feel: 'balanced', styleLook: 'stealth', armFriendly: false, tag: '一體熱壓混合進攻旗艦，16mm 厚芯兼顧重抽穿透力與寬容甜區' },
   { id: 'crbn-1x-16', brand: 'CRBN', model: 'CRBN 1X Power 16mm', shape: 'Elongated', coreMm: 16, weightG: 230, handleIn: '5.5"', priceHkd: 1750, power: 9.2, control: 8.4, spin: 9.3, forgiveness: 8.1, speed: 8.1, feel: 'balanced', styleLook: 'stealth', armFriendly: false, tag: '純黑極簡 230g 加長重炮，5.5 吋長柄底線抽殺力度十足' },
 
   // 6. Paddletek (3)
   { id: 'paddletek-honeyfoam-tkox-16', brand: 'Paddletek', model: 'Honeyfoam TKO-X 16mm', shape: 'Elongated', coreMm: 16, weightG: 230, handleIn: '5.75"', priceHkd: 2050, power: 9.4, control: 8.5, spin: 9.3, forgiveness: 8.1, speed: 8.0, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '蜂巢泡棉 16mm 加長重炮，5.75 吋超長柄雙手反手爆發力驚人' },
-  { id: 'paddletek-tempest-wave-c', brand: 'Paddletek', model: 'Tempest Wave Pro-C 14.3mm', shape: 'Widebody', coreMm: 14.3, weightG: 224, handleIn: '5.25"', priceHkd: 1720, power: 7.9, control: 9.4, spin: 8.8, forgiveness: 9.2, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '長青控球經典碳纖升級版，寬版拍面網前放輕波極度細膩' },
-  { id: 'paddletek-bantam-exl-16', brand: 'Paddletek', model: 'Bantam EX-L Pro 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.0"', priceHkd: 1150, power: 8.0, control: 9.2, spin: 8.8, forgiveness: 9.4, speed: 9.2, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '221g 輕量 16mm 寬版厚芯神拍，兼顧大甜區吸震與充裕借力' },
+  { id: 'paddletek-bantam-tkocx-14', brand: 'Paddletek', model: 'Bantam TKO-CX 14.3mm', shape: 'Elongated', coreMm: 14, weightG: 227, handleIn: '5.75"', priceHkd: 1980, power: 9.5, control: 8.1, spin: 9.2, forgiveness: 7.9, speed: 8.3, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '職業賽場著名重炮拍，5.75 吋超長柄配 14.3mm 爆裂彈力' },
+  { id: 'paddletek-tempest-wave-proc', brand: 'Paddletek', model: 'Tempest Wave Pro-C 14.3mm', shape: 'Hybrid', coreMm: 14, weightG: 221, handleIn: '5.25"', priceHkd: 1720, power: 8.5, control: 9.1, spin: 8.9, forgiveness: 9.1, speed: 9.3, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '221g 輕快混合控球經典，拍頭輕巧網前快擋轉向極靈活' },
 
-  // 7. Vatic Pro (4)
+  // 7. Vatic Pro (6)
   { id: 'vatic-vsol-tour-16', brand: 'Vatic Pro', model: 'V-SOL Tour 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1150, power: 8.9, control: 8.9, spin: 9.2, forgiveness: 9.0, speed: 8.9, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '競技級全泡棉 16mm 混合拍，兼顧線性抽擊、吸震控球與長柄' },
   { id: 'vatic-prism-flash-16', brand: 'Vatic Pro', model: 'Prism Flash 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.3"', priceHkd: 780, power: 8.0, control: 9.2, spin: 9.0, forgiveness: 9.2, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '全球公認入門進階混合神王，780 蚊內攻守兼備高容錯首選' },
+  { id: 'vatic-prism-bloom-16', brand: 'Vatic Pro', model: 'Prism Bloom 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.3"', priceHkd: 780, power: 7.8, control: 9.4, spin: 9.0, forgiveness: 9.6, speed: 9.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '221g 寬版控球神王！罕有 5.3 吋長柄配超大甜區，780 蚊內無敵' },
+  { id: 'vatic-vsol-bloom-16', brand: 'Vatic Pro', model: 'V-SOL Pro Bloom 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.3"', priceHkd: 1150, power: 8.4, control: 9.3, spin: 9.1, forgiveness: 9.5, speed: 9.3, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '全泡棉 16mm 寬版競技拍，吸震護手同時保留充裕反擊彈力' },
   { id: 'vatic-oni-flash-16', brand: 'Vatic Pro', model: 'Oni Flash 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.3"', priceHkd: 1180, power: 8.9, control: 8.7, spin: 9.1, forgiveness: 8.9, speed: 8.9, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '雙層泡棉浮動核心 16mm 混合進攻拍，兼顧炸裂彈力與護手' },
   { id: 'vatic-saga-flash-16', brand: 'Vatic Pro', model: 'Saga Flash 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.3"', priceHkd: 1120, power: 8.7, control: 9.0, spin: 9.1, forgiveness: 9.1, speed: 8.9, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '柔和可控版進攻混合拍，既有充裕底線彈力又保留細膩放短手感' },
 
-  // 8. Gearbox (3)
+  // 8. Gearbox (4)
   { id: 'gearbox-gx2-power-hybrid-16', brand: 'Gearbox', model: 'GX2 Power Hybrid 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1980, power: 9.0, control: 8.8, spin: 9.0, forgiveness: 8.8, speed: 8.6, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '新一代 16mm 混合型碳管重炮全能拍，永不塌芯高耐用度' },
+  { id: 'gearbox-pro-control-widebody', brand: 'Gearbox', model: 'Pro Control Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.25"', priceHkd: 2150, power: 8.2, control: 9.5, spin: 9.1, forgiveness: 9.5, speed: 9.1, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: 'SST 全碳管寬版控球旗艦，永不塌芯兼備超大好打甜區與護手吸震' },
   { id: 'gearbox-pro-ultimate-16', brand: 'Gearbox', model: 'Pro Ultimate Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 2150, power: 8.8, control: 9.1, spin: 9.1, forgiveness: 8.4, speed: 8.4, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: 'SST 全碳管無蜂巢結構永不塌芯，16mm 柔順食波與精準重抽' },
   { id: 'gearbox-cx14e-14', brand: 'Gearbox', model: 'CX14E Ultimate Power 14mm', shape: 'Elongated', coreMm: 14, weightG: 227, handleIn: '5.625"', priceHkd: 1680, power: 8.9, control: 8.3, spin: 8.8, forgiveness: 8.1, speed: 8.6, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '破風超薄 14mm 全碳管加長拍，5.625 吋超長雙手反手握把' },
 
@@ -106,8 +116,8 @@ const PADDLES = [
   { id: 'engage-x2-elongated-16', brand: 'Engage', model: 'X2 Elongated 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.75"', priceHkd: 1950, power: 8.9, control: 9.0, spin: 9.2, forgiveness: 8.4, speed: 8.4, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '5.75 吋超長柄配 16mm 減震吸能核心，護手同時兼顧底線重抽' },
   { id: 'engage-pursuit-pro1-16', brand: 'Engage', model: 'Pursuit Pro1 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.75"', priceHkd: 2050, power: 9.0, control: 8.8, spin: 9.2, forgiveness: 8.2, speed: 8.4, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '5.75 吋超長握把配 16mm 專利吸震核心，美製競技旗艦' },
   { id: 'engage-pursuit-pro-ex-16', brand: 'Engage', model: 'Pursuit Pro EX 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.0"', priceHkd: 1980, power: 8.0, control: 9.4, spin: 9.0, forgiveness: 9.6, speed: 9.0, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '224g 輕量 16mm 寬版控球旗艦，成塊拍面都好打擋重波穩陣' },
-
-  // 10. Bread & Butter (3)
+  // 10. Bread & Butter (4)
+  { id: 'bnb-fat-boy-16', brand: 'Bread & Butter', model: 'Fat Boy 16mm', shape: 'Widebody', coreMm: 16, weightG: 227, handleIn: '5.3"', priceHkd: 1450, power: 8.5, control: 9.2, spin: 9.1, forgiveness: 9.6, speed: 9.0, feel: 'soft', styleLook: 'vibrant', armFriendly: true, tag: '全球大熱潮牌寬版神拍！極高抗扭穩定度與超大甜區，擋重殺穩如泰山' },
   { id: 'bnb-loco-2-16', brand: 'Bread & Butter', model: 'Loco 2 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.3"', priceHkd: 1350, power: 8.9, control: 8.8, spin: 9.1, forgiveness: 9.0, speed: 8.9, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '高人氣 16mm 雙密度泡棉混合進攻神拍，兼顧穿透力與潮牌外型' },
   { id: 'bnb-filth-16', brand: 'Bread & Butter', model: 'Filth 16mm', shape: 'Elongated', coreMm: 16, weightG: 230, handleIn: '5.5"', priceHkd: 1320, power: 9.2, control: 8.2, spin: 9.0, forgiveness: 8.0, speed: 8.0, feel: 'balanced', styleLook: 'stealth', armFriendly: false, tag: '230g 街頭潮牌加長戰拍，紮實一體結構底線重抽威力十足' },
   { id: 'bnb-shogun-16', brand: 'Bread & Butter', model: 'Shogun 16mm', shape: 'Elongated', coreMm: 16, weightG: 230, handleIn: '5.5"', priceHkd: 1450, power: 9.0, control: 8.7, spin: 9.3, forgiveness: 8.4, speed: 8.1, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '鈦絲碳纖編織加長戰拍，柔順食波手感與浮世繪潮牌美學' },
@@ -134,17 +144,20 @@ const PADDLES = [
 
   // 15. Honolulu Sword & Shield (3)
   { id: 'honolulu-j2cr-16', brand: 'Honolulu Sword & Shield', model: 'J2CR 16mm', shape: 'Hybrid', coreMm: 16, weightG: 224, handleIn: '5.5"', priceHkd: 1550, power: 8.6, control: 9.3, spin: 9.4, forgiveness: 9.2, speed: 9.1, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '混合拍型全能王者，224g 輕快揮速配全泡棉 16mm 核心全能頂班' },
-  { id: 'honolulu-j6cr-16', brand: 'Honolulu Sword & Shield', model: 'J6CR 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.75"', priceHkd: 1580, power: 8.9, control: 9.1, spin: 9.4, forgiveness: 8.6, speed: 8.4, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '口碑全泡棉加長神拍，兼顧重抽威力、食波旋轉與 5.75 吋超長柄' },
-  { id: 'honolulu-j2k-16', brand: 'Honolulu Sword & Shield', model: 'J2K Kevlar 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1320, power: 8.8, control: 9.0, spin: 9.2, forgiveness: 9.2, speed: 9.2, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '全球爆紅克維拉混合戰神，寬容甜區配合重抽同網前手速' },
+  { id: 'honolulu-j7k-pro-16', brand: 'Honolulu Sword & Shield', model: 'J7K Pro 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1580, power: 9.0, control: 8.8, spin: 9.3, forgiveness: 8.4, speed: 8.4, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '加長型 16mm 控攻戰拍，兼顧底線抽擊延伸感與細膩食波手感' },
+  { id: 'honolulu-j2k-widebody-16', brand: 'Honolulu Sword & Shield', model: 'J2K+ Widebody 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.3"', priceHkd: 1520, power: 8.3, control: 9.4, spin: 9.2, forgiveness: 9.6, speed: 9.3, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '221g 輕巧寬版全泡棉控球神拍，超大好打甜區極易上手' },
 
-  // 16. 11SIX24 (3)
+  // 16. 11SIX24 (4)
   { id: '11six24-jelly-bean-16', brand: '11SIX24', model: 'Pegasus Jelly Bean 16mm', shape: 'Widebody', coreMm: 16, weightG: 221, handleIn: '5.3"', priceHkd: 790, power: 7.9, control: 9.2, spin: 8.8, forgiveness: 9.6, speed: 9.2, feel: 'soft', styleLook: 'pastel', armFriendly: true, tag: '221g 輕巧 16mm 寬版神拍，成塊拍面都好打零門檻超抵玩' },
+  { id: '11six24-pegasus-allcourt-16', brand: '11SIX24', model: 'Pegasus All-Court 16mm', shape: 'Widebody', coreMm: 16, weightG: 224, handleIn: '5.3"', priceHkd: 1080, power: 8.5, control: 9.1, spin: 9.0, forgiveness: 9.5, speed: 9.1, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '寬版全能進攻拍，兼顧超大好打甜區與充裕網前反擊彈力' },
   { id: '11six24-hurache-x-16', brand: '11SIX24', model: 'Hurache-X Control 16mm', shape: 'Elongated', coreMm: 16, weightG: 227, handleIn: '5.75"', priceHkd: 880, power: 8.5, control: 9.0, spin: 9.0, forgiveness: 8.6, speed: 8.0, feel: 'soft', styleLook: 'stealth', armFriendly: true, tag: '罕見 5.75 吋超長柄配 16mm 控球厚芯，網球底子高性價比首選' },
   { id: '11six24-monarch-16', brand: '11SIX24', model: 'Monarch All Court 16mm', shape: 'Hybrid', coreMm: 16, weightG: 227, handleIn: '5.5"', priceHkd: 1080, power: 8.8, control: 8.8, spin: 9.0, forgiveness: 9.1, speed: 8.9, feel: 'balanced', styleLook: 'vibrant', armFriendly: true, tag: '混合型 16mm 全能進攻拍，5.5 吋長柄配寬容甜區與充裕彈力' },
 
-  // 17. Proton (2)
+  // 17. Proton (4)
   { id: 'proton-flamingo-15', brand: 'Proton', model: 'Series Three Project Flamingo 15mm', shape: 'Elongated', coreMm: 15, weightG: 227, handleIn: '5.5"', priceHkd: 2180, power: 9.1, control: 8.7, spin: 9.5, forgiveness: 8.3, speed: 8.5, feel: 'balanced', styleLook: 'pastel', armFriendly: true, tag: '航太級粗糙表面加長戰拍，超長咬球旋轉與高顏值粉紅美學兼備' },
   { id: 'proton-series-one-15', brand: 'Proton', model: 'Series One Type A Elongated 15mm', shape: 'Elongated', coreMm: 15, weightG: 230, handleIn: '5.375"', priceHkd: 2150, power: 9.3, control: 8.5, spin: 9.6, forgiveness: 8.0, speed: 8.2, feel: 'pop', styleLook: 'stealth', armFriendly: false, tag: '230g 頂級粗糙度咬波重炮，底線暴力上旋抽擊令對手極難接殺' },
+  { id: 'proton-series-one-widebody-15', brand: 'Proton', model: 'Series One Type A Widebody 15mm', shape: 'Widebody', coreMm: 15, weightG: 224, handleIn: '5.25"', priceHkd: 2150, power: 8.7, control: 9.2, spin: 9.5, forgiveness: 9.4, speed: 9.1, feel: 'balanced', styleLook: 'stealth', armFriendly: true, tag: '224g 航太超粗糙寬版咬球控球拍，大甜區配頂級上旋摩擦表現' },
+  { id: 'proton-series-four-elongated-15', brand: 'Proton', model: 'Series Four Project Roadrunner 15mm', shape: 'Elongated', coreMm: 15, weightG: 227, handleIn: '5.5"', priceHkd: 2180, power: 9.4, control: 8.6, spin: 9.4, forgiveness: 8.2, speed: 8.4, feel: 'pop', styleLook: 'vibrant', armFriendly: false, tag: '雙層泡棉核心加長重炮旗艦，底線爆抽球速與高轉速壓迫力極強' },
 ];
 
 const BRANDS = Array.from(new Set(PADDLES.map((p) => p.brand)));
@@ -492,7 +505,7 @@ const QUESTIONS = [
       { v: '800_1300', label: '💴 HK$800 – $1,300 — 進階主流黃金價位', sub: '性價比最高嘅中階至高階主力戰拍' },
       { v: '1300_1800', label: '💶 HK$1,300 – $1,800 — 高階競賽級配置', sub: '配備頂級碳纖、克維拉或全泡棉核心科技' },
       { v: '1800_2300', label: '💷 HK$1,800 – $2,300 — 旗艦職業級戰拍', sub: '職業選手同款頂級旗艦規格' },
-      { v: 'unlimited', label: '💎 無預算上限 — 價錢唔係首要考慮，最緊要最啱打', sub: '不受任何價位限制，從全部 58 款球拍中選出最完美配對' },
+      { v: 'unlimited', label: '💎 無預算上限 — 價錢唔係首要考慮，最緊要最啱打', sub: '不受任何價位限制，從全部 72 款球拍中選出最完美配對' },
     ],
   },
 ];
@@ -1245,7 +1258,7 @@ function CatalogView({ onSelectPaddle, onGoQuiz, theme }) {
       if (brand !== 'ALL' && p.brand !== brand) return false;
       if (shape !== 'ALL' && p.shape !== shape) return false;
       if (thickness === '16plus' && p.coreMm < 15) return false;
-      if (thickness === '14thin' && p.coreMm >= 15) return false;
+      if (thickness === '14thin' && p.coreMm > 14) return false;
       if (budget === 'under800' && p.priceHkd >= 800) return false;
       if (budget === '800_1300' && (p.priceHkd < 800 || p.priceHkd > 1300)) return false;
       if (budget === '1300_1800' && (p.priceHkd < 1300 || p.priceHkd > 1800)) return false;
@@ -1256,7 +1269,12 @@ function CatalogView({ onSelectPaddle, onGoQuiz, theme }) {
   }, [search, brand, shape, thickness, budget, armOnly]);
 
   const hasFilter =
-    search !== '' || brand !== 'ALL' || shape !== 'ALL' || thickness !== 'ALL' || budget !== 'ALL' || armOnly;
+    search.trim() !== '' ||
+    brand !== 'ALL' ||
+    shape !== 'ALL' ||
+    thickness !== 'ALL' ||
+    budget !== 'ALL' ||
+    armOnly;
 
   const resetFilters = () => {
     setSearch('');
@@ -1269,93 +1287,102 @@ function CatalogView({ onSelectPaddle, onGoQuiz, theme }) {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 sm:py-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+      {/* 拍庫頁頂部標題橫幅 */}
+      <div
+        className="rounded-3xl p-5 sm:p-6 border mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+        style={{ background: theme.heroGradient, borderColor: theme.border }}
+      >
         <div>
-          <span
-            className="inline-block text-xs font-extrabold px-3 py-1 rounded-full mb-2"
-            style={{ backgroundColor: theme.tint, color: theme.primary }}
-          >
-            📚 {BRANDS.length} 大全球品牌 × {PADDLES.length} 款球拍庫
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-black" style={{ color: theme.text }}>
-            全球 {PADDLES.length} 款匹克球拍資料庫
-          </h2>
-          <p className="text-sm mt-1" style={{ color: theme.muted }}>
-            支援品牌、拍型、厚度、預算與護肘篩選，點擊球拍卡片可查看詳細五維性能數值。
+          <h1 className="text-xl sm:text-2xl font-black" style={{ color: theme.text }}>
+            📚 {BRANDS.length} 大全球品牌 · {PADDLES.length} 款實戰球拍資料庫
+          </h1>
+          <p className="text-xs sm:text-sm mt-1" style={{ color: theme.muted }}>
+            涵蓋加長型、混合型與寬版型 1:1:1 平衡拍庫，點擊任何球拍卡片可查看完整五維數值
           </p>
         </div>
         <button
           onClick={onGoQuiz}
-          className="px-5 py-3 rounded-xl text-white font-black text-sm shadow-sm self-start sm:self-auto whitespace-nowrap"
+          className="px-4 py-2.5 rounded-2xl text-white text-xs sm:text-sm font-black shadow-sm self-start sm:self-center shrink-0 whitespace-nowrap"
           style={{ backgroundColor: theme.primary }}
         >
-          🎯 去做 {QUESTIONS.length} 題配對測試
+          🎯 去做 20 題配對測試 →
         </button>
       </div>
 
-      {/* 篩選欄 */}
+      {/* 拍型快速統計切換標籤 */}
+      <div className="flex flex-wrap gap-2 mb-4">
+        {[
+          { id: 'ALL', label: `全部球拍 (${PADDLES.length})` },
+          { id: 'Elongated', label: `加長型 (${PADDLES.filter((p) => p.shape === 'Elongated').length})` },
+          { id: 'Hybrid', label: `混合型 (${PADDLES.filter((p) => p.shape === 'Hybrid').length})` },
+          { id: 'Widebody', label: `寬版型 (${PADDLES.filter((p) => p.shape === 'Widebody').length})` },
+        ].map((tab) => {
+          const active = shape === tab.id;
+          return (
+            <button
+              key={tab.id}
+              onClick={() => setShape(tab.id)}
+              className="px-3.5 py-2 rounded-full text-xs font-extrabold border transition-all whitespace-nowrap"
+              style={
+                active
+                  ? { backgroundColor: theme.primary, color: '#FFFFFF', borderColor: theme.primary }
+                  : { backgroundColor: theme.card, color: theme.text, borderColor: theme.border }
+              }
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* 搜尋及多條件篩選卡片 */}
       <div
-        className="rounded-2xl p-4 sm:p-5 border shadow-sm mb-6 space-y-3"
+        className="rounded-2xl p-4 sm:p-5 border mb-6 space-y-3"
         style={{ backgroundColor: theme.card, borderColor: theme.border }}
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="🔍 搜尋品牌或型號（如 Perseus, Coral, Glider, CRBN, Proton...）"
-            className="sm:col-span-2 lg:col-span-4 w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none"
-            style={{ borderColor: theme.border, color: theme.text, backgroundColor: theme.bg }}
+            placeholder="🔍 搜尋品牌、型號或特點..."
+            className="w-full px-3.5 py-2.5 rounded-xl border text-xs font-bold outline-none"
+            style={{ backgroundColor: theme.bg, borderColor: theme.border, color: theme.text }}
           />
-
           <select
             value={brand}
             onChange={(e) => setBrand(e.target.value)}
-            className="lg:col-span-2 w-full px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-bold"
-            style={{ borderColor: theme.border, backgroundColor: theme.bg, color: theme.text }}
+            className="w-full px-3.5 py-2.5 rounded-xl border text-xs font-bold outline-none"
+            style={{ backgroundColor: theme.bg, borderColor: theme.border, color: theme.text }}
           >
-            <option value="ALL">全部品牌 ({BRANDS.length})</option>
+            <option value="ALL">全部品牌（{BRANDS.length} 大品牌）</option>
             {BRANDS.map((b) => (
               <option key={b} value={b}>
                 {b}
               </option>
             ))}
           </select>
-
-          <select
-            value={shape}
-            onChange={(e) => setShape(e.target.value)}
-            className="lg:col-span-2 w-full px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-bold"
-            style={{ borderColor: theme.border, backgroundColor: theme.bg, color: theme.text }}
-          >
-            <option value="ALL">全部拍型</option>
-            <option value="Elongated">加長型 Elongated</option>
-            <option value="Hybrid">混合型 Hybrid</option>
-            <option value="Widebody">寬版型 Widebody</option>
-          </select>
-
           <select
             value={thickness}
             onChange={(e) => setThickness(e.target.value)}
-            className="lg:col-span-2 w-full px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-bold"
-            style={{ borderColor: theme.border, backgroundColor: theme.bg, color: theme.text }}
+            className="w-full px-3.5 py-2.5 rounded-xl border text-xs font-bold outline-none"
+            style={{ backgroundColor: theme.bg, borderColor: theme.border, color: theme.text }}
           >
-            <option value="ALL">全部厚度</option>
-            <option value="16plus">15–16mm 控球厚芯</option>
-            <option value="14thin">14mm 快彈薄芯</option>
+            <option value="ALL">全部拍芯厚度</option>
+            <option value="16plus">15mm – 16mm 控球厚芯</option>
+            <option value="14thin">14mm 快彈進攻薄芯</option>
           </select>
-
           <select
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
-            className="lg:col-span-2 w-full px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-bold"
-            style={{ borderColor: theme.border, backgroundColor: theme.bg, color: theme.text }}
+            className="w-full px-3.5 py-2.5 rounded-xl border text-xs font-bold outline-none"
+            style={{ backgroundColor: theme.bg, borderColor: theme.border, color: theme.text }}
           >
-            <option value="ALL">全部預算</option>
-            <option value="under800">$800 以下</option>
-            <option value="800_1300">$800 – $1,300</option>
-            <option value="1300_1800">$1,300 – $1,800</option>
-            <option value="over1800">$1,800 以上</option>
+            <option value="ALL">全部港幣預算</option>
+            <option value="under800">HK$800 以下</option>
+            <option value="800_1300">HK$800 – $1,300</option>
+            <option value="1300_1800">HK$1,300 – $1,800</option>
+            <option value="over1800">HK$1,800 以上</option>
           </select>
         </div>
 
